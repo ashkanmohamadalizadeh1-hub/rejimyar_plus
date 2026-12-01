@@ -112,16 +112,16 @@ input:focus,select:focus{outline:2px solid #9bd5b2;border-color:#45a66c}
 <div class="results">
 <div class="metric"><b id="wlTarget">—</b><span>کالری دریافتی پیشنهادی روزانه</span></div>
 <div class="metric"><b id="wlDeficit">—</b><span>کسری پیشنهادی نسبت به TDEE</span></div>
-<div class="metric"><b id="wlRate">۰٫۲۵ تا ۰٫۷۵</b><span>هدف روند هفتگی تقریبی (کیلوگرم)</span></div>
+<div class="metric"><b id="wlRate">۰٫۵ تا ۱</b><span>هدف روند هفتگی تقریبی (کیلوگرم)</span></div>
 <div class="metric"><b id="wlActivity">۱۵۰–۳۰۰</b><span>دقیقه فعالیت هوازی در هفته</span></div>
 </div>
 <h4 style="margin-top:16px">الگوی غذایی روزانه پیشنهادی</h4>
 <p class="note">این یک الگوی قابل‌جایگزینی است، نه منوی اجباری. مقدار نان، برنج، روغن و مغزها را با هدف کالری شخصی تنظیم کن؛ کالری غذاها به دستور پخت و وزن واقعی وابسته است.</p>
-<div class="food"><b>صبحانه</b><br>۲ عدد تخم‌مرغ یا یک کاسه ماست یونانی + نان سبوس‌دار (حدود ۶۰ گرم) + خیار و گوجه. قهوه یا چای بدون شکر در صورت تمایل.</div>
-<div class="food"><b>میان‌وعده</b><br>یک عدد میوه کامل + ۱۵ تا ۲۰ گرم مغزها، یا ماست ساده. تنقلات را حذف مطلق نکن؛ مقدارشان را ثبت کن.</div>
-<div class="food"><b>ناهار</b><br>یک سهم پروتئین به اندازه کف دست (مرغ، ماهی، تخم‌مرغ یا حبوبات) + حدود یک پیمانه برنج پخته یا نان متناسب + نصف بشقاب سبزیجات/سالاد؛ روغن و سس را هم حساب کن.</div>
-<div class="food"><b>عصرانه</b><br>عدسی یا خوراک لوبیا در سهم کنترل‌شده، یا میوه و لبنیات. حبوبات هم فیبر دارند و هم مقداری پروتئین.</div>
-<div class="food"><b>شام</b><br>املت کم‌روغن، سوپ جو با مرغ، خوراک لوبیا/قارچ یا سالاد همراه منبع پروتئین؛ نان یا سیب‌زمینی را بر اساس کالری باقی‌مانده تنظیم کن.</div>
+<div class="food"><b>صبحانه</b> · سهم تقریبی انرژی: <b id="wlMealBreakfast">—</b> کیلوکالری<br>۲ عدد تخم‌مرغ یا یک کاسه ماست یونانی + نان سبوس‌دار (حدود ۶۰ گرم) + خیار و گوجه. قهوه یا چای بدون شکر در صورت تمایل.</div>
+<div class="food"><b>میان‌وعده</b> · سهم تقریبی انرژی: <b id="wlMealSnack1">—</b> کیلوکالری<br>یک عدد میوه کامل + ۱۵ تا ۲۰ گرم مغزها، یا ماست ساده. تنقلات را حذف مطلق نکن؛ مقدارشان را ثبت کن.</div>
+<div class="food"><b>ناهار</b> · سهم تقریبی انرژی: <b id="wlMealLunch">—</b> کیلوکالری<br>یک سهم پروتئین به اندازه کف دست (مرغ، ماهی، تخم‌مرغ یا حبوبات) + حدود یک پیمانه برنج پخته یا نان متناسب + نصف بشقاب سبزیجات/سالاد؛ روغن و سس را هم حساب کن.</div>
+<div class="food"><b>عصرانه</b> · سهم تقریبی انرژی: <b id="wlMealSnack2">—</b> کیلوکالری<br>عدسی یا خوراک لوبیا در سهم کنترل‌شده، یا میوه و لبنیات. حبوبات هم فیبر دارند و هم مقداری پروتئین.</div>
+<div class="food"><b>شام</b> · سهم تقریبی انرژی: <b id="wlMealDinner">—</b> کیلوکالری<br>املت کم‌روغن، سوپ جو با مرغ، خوراک لوبیا/قارچ یا سالاد همراه منبع پروتئین؛ نان یا سیب‌زمینی را بر اساس کالری باقی‌مانده تنظیم کن.</div>
 <p class="note">قهوه ساده و نوشیدنی بدون شکر معمولاً کالری کمی دارند؛ شکر، شیر، خامه و سیروپ را جداگانه ثبت کن. رژیم متنوع و قابل‌ادامه از حذف گروه‌های غذایی بهتر است.</p>
 <h4 style="margin-top:16px">ثبت فعالیت و تخمین کالری مصرف‌شده</h4>
 <div class="row"><div><label for="wlExercise">نوع فعالیت</label><select id="wlExercise"><option value="3.5">پیاده‌روی معمولی تا نسبتاً تند</option><option value="4.3">پیاده‌روی تند</option><option value="7">دوچرخه‌سواری متوسط</option><option value="8.3">دویدن آرام</option><option value="5">تمرین با وزنه متوسط</option><option value="5.5">شنا تفریحی</option><option value="3">یوگا / حرکات کششی</option></select></div><div><label for="wlMinutes">مدت فعالیت (دقیقه)</label><input id="wlMinutes" type="number" min="1" max="600" value="30"></div></div>
@@ -144,7 +144,7 @@ input:focus,select:focus{outline:2px solid #9bd5b2;border-color:#45a66c}
 <p class="note">این ابزار آموزشی است، نه تشخیص یا نسخه درمانی. در بارداری، شیردهی، زیر ۱۸ سال، سابقه اختلال خوردن یا بیماری‌های مهم، برنامه کاهش وزن باید با متخصص تنظیم شود. اگر ضعف، سرگیجه یا افت عملکرد ایجاد شد، کسری را بیشتر نکن و ارزیابی تخصصی بگیر.</p>
 </section>
 <section class="card" id="foods">
-<h3>۵) ثبت خوراکی‌های امروز</h3>
+<h3>۷) ثبت خوراکی‌های امروز</h3>
 <div class="row">
 <div><label for="q">جستجوی غذا</label><input id="q" placeholder="مثلاً برنج یا خرما"></div>
 <div><label for="g">مقدار (گرم یا میلی‌لیتر)</label><input id="g" type="number" min="1" value="100"></div>
@@ -166,7 +166,7 @@ input:focus,select:focus{outline:2px solid #9bd5b2;border-color:#45a66c}
 <p class="note">سبد غذایی گسترش‌یافته است. مواد غذایی ساده با مقادیر مرجع تقریبی و غذاهای ترکیبی ایرانی با دستور رایج تخمین زده شده‌اند؛ این اعداد آزمایشگاهی یا قطعی نیستند. برای غذای خانگی، وزن مواد اولیه و روغن دقیق‌ترین روش است.</p><p class="note">منابع مرجع: USDA FoodData Central برای مواد غذایی پایه؛ غذاهای ترکیبی ایرانی برآورد دستورمحور هستند و باید با دستور واقعی تطبیق داده شوند.</p>
 </section>
 <section class="card" id="activity">
-<h3>۶) تخمین تردمیل</h3>
+<h3>۸) تخمین تردمیل</h3>
 <label for="sp">سرعت</label>
 <select id="sp"><option value="3">۳ کیلومتر بر ساعت</option><option value="4">۴ کیلومتر بر ساعت</option><option value="5" selected>۵ کیلومتر بر ساعت</option><option value="6">۶ کیلومتر بر ساعت</option><option value="8">۸ کیلومتر بر ساعت (دویدن)</option></select>
 <div id="walkInfo" class="nums"></div>
@@ -326,6 +326,7 @@ function wlRenderPlan(){
  const d=Number(($( "tdee").textContent||"").replace(/[۰-۹]/g,d=>"۰۱۲۳۴۵۶۷۸۹".indexOf(d)).replace(/[^0-9.]/g,""))||0;
  $("wlTarget").textContent=t?faNum(t,0):"—";
  $("wlDeficit").textContent=t&&d?faNum(Math.max(0,d-t),0):"—";
+ const shares=[["wlMealBreakfast",.25],["wlMealSnack1",.10],["wlMealLunch",.35],["wlMealSnack2",.10],["wlMealDinner",.20]];shares.forEach(([id,p])=>{const el=$(id);if(el)el.textContent=t?faNum(Math.round(t*p),0):"—"});
 }
 function wlRenderCompare(){
  const el=$("wlDailyCompare");if(!el)return;
