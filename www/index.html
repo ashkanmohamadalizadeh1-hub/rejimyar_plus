@@ -32,7 +32,7 @@ input,select,button{width:100%;padding:11px;font-size:15px;border:1px solid #cbd
 body{background:linear-gradient(180deg,#edf7f0 0,#f6f8f6 260px,#f6f8f6 100%);color:var(--ink);padding-bottom:86px}
 .app-header{background:linear-gradient(120deg,#105c3a,#208654 62%,#39a36b);padding:17px 16px 24px;text-align:right;box-shadow:0 8px 24px #135b3522}
 .header-inner{max-width:760px;margin:auto;display:flex;align-items:center;gap:11px}
-.brand-mark{width:46px;height:46px;border-radius:15px;background:#ffffff25;display:grid;place-items:center;font-size:25px;border:1px solid #ffffff30}
+.brand-mark{width:46px;height:46px;border-radius:15px;object-fit:cover;border:1px solid #ffffff55;box-shadow:0 5px 14px #063d2c30}
 .brand-copy{display:flex;flex-direction:column;line-height:1.45}
 .brand-copy strong{font-size:21px;color:#fff;letter-spacing:-.4px}
 .brand-copy span{font-size:11px;color:#e0f4e7}
@@ -109,7 +109,7 @@ label{font-size:12px}input,select{background:#fbfefc;border:1px solid #dfebe2;bo
 </style>
 </head>
 <body>
-<header class="app-header"><div class="header-inner"><div class="brand-mark">🥗</div><div class="brand-copy"><strong>FLOY</strong><span class="brand-owner">ASHKAN MOHAMAD ALIZADEH</span></div><span class="today-chip live-clock" id="liveDateTime" aria-live="off"><span class="clock-date">در حال دریافت تاریخ…</span><strong class="clock-time">--:--:--</strong></span></div></header>
+<header class="app-header"><div class="header-inner"><img class="brand-mark" src="/icon.svg" alt="FLOY logo"><div class="brand-copy"><strong>FLOY</strong><span class="brand-owner">ASHKAN MOHAMAD ALIZADEH</span></div><span class="today-chip live-clock" id="liveDateTime" aria-live="off"><span class="clock-date">در حال دریافت تاریخ…</span><strong class="clock-time">--:--:--</strong></span></div></header>
 <main class="wrap">
 <section class="welcome-hero" aria-label="خوش‌آمدگویی رژیم‌یار">
  <div class="hero-copy"><span class="hero-eyebrow">🌿 همراه هوشمند سبک زندگی سالم</span><h1>قدم‌به‌قدم، به سمت <em>حال بهتر</em></h1><p>برنامه غذایی روزانه، ثبت خوراکی‌ها و روند پیشرفتت؛ همه در یک فضای ساده و منظم.</p><div class="hero-actions"><a class="hero-primary" href="#weightloss">مشاهده برنامه امروز <span>←</span></a><a class="hero-secondary" href="#profile">تنظیم مشخصات</a></div><div class="hero-points"><span>✓ برنامه متناسب با مشخصات</span><span>✓ ثبت و مقایسه روند</span></div></div>
