@@ -282,7 +282,7 @@ function saveCalorieDay(){
  const date=todayKey(),kcal=Math.round(meals.reduce((sum,m)=>sum+m.kcal,0)),i=calorieRecords.findIndex(x=>x.date===date);
  if(i>=0)calorieRecords[i].kcal=kcal;else calorieRecords.push({date,kcal});
  calorieRecords.sort((a,b)=>a.date.localeCompare(b.date));calorieRecords=calorieRecords.slice(-30);
- writeStore(STORE.calories,calorieRecords);drawProgress();renderHistory();
+ writeStore(STORE.calories,calorieRecords);drawProgress();renderHistory();wlRenderCompare();
 }
 function dateObj(s){const p=s.split("-").map(Number);return new Date(p[0],p[1]-1,p[2])}
 function dateKey(d){return d.getFullYear()+"-"+String(d.getMonth()+1).padStart(2,"0")+"-"+String(d.getDate()).padStart(2,"0")}
@@ -330,7 +330,7 @@ function wlRenderPlan(){
 function wlRenderCompare(){
  const el=$("wlDailyCompare");if(!el)return;
  const today=todayKey(),yesterday=dateKey(new Date(dateObj(today).getFullYear(),dateObj(today).getMonth(),dateObj(today).getDate()-1));
- const tCal=calorieRecords.find(x=>x.date===today),yCal=calorieRecords.find(x=>x.date===yesterday);
+ const tCal=calorieRecords.find(x=>x.date===today&&x.kcal>0),yCal=calorieRecords.find(x=>x.date===yesterday&&x.kcal>0);
  const tEx=wlDay(today).reduce((a,x)=>a+x.kcal,0),yEx=wlDay(yesterday).reduce((a,x)=>a+x.kcal,0);
  const tW=weightRecords.find(x=>x.date===today),yW=weightRecords.find(x=>x.date===yesterday);
  const tdee=Number(($( "tdee").textContent||"").replace(/[۰-۹]/g,d=>"۰۱۲۳۴۵۶۷۸۹".indexOf(d)).replace(/[^0-9.]/g,""))||0;
