@@ -332,7 +332,7 @@ function wlRenderCompare(){
  const el=$("wlDailyCompare");if(!el)return;
  const today=todayKey(),yesterday=dateKey(new Date(dateObj(today).getFullYear(),dateObj(today).getMonth(),dateObj(today).getDate()-1));
  const tCal=calorieRecords.find(x=>x.date===today&&x.kcal>0),yCal=calorieRecords.find(x=>x.date===yesterday&&x.kcal>0);
- const tEx=wlDay(today).reduce((a,x)=>a+x.kcal,0),yEx=wlDay(yesterday).reduce((a,x)=>a+x.kcal,0);
+ const tExRows=wlDay(today),yExRows=wlDay(yesterday),tEx=tExRows.reduce((a,x)=>a+x.kcal,0),yEx=yExRows.reduce((a,x)=>a+x.kcal,0);
  const tW=weightRecords.find(x=>x.date===today),yW=weightRecords.find(x=>x.date===yesterday);
  const tdee=Number(($( "tdee").textContent||"").replace(/[۰-۹]/g,d=>"۰۱۲۳۴۵۶۷۸۹".indexOf(d)).replace(/[^0-9.]/g,""))||0;
  const fmt=(v)=>v===null||v===undefined?"ثبت نشده":faNum(v,0);
@@ -345,9 +345,9 @@ function wlRenderCompare(){
  '<div class="metric"><b>'+fmt(tDef)+'</b><span>کسری/مازاد تخمینی امروز بر اساس TDEE</span></div>'+
  '<div class="metric"><b>'+fmt(yDef)+'</b><span>کسری/مازاد تخمینی دیروز</span></div>'+
  '<div class="metric"><b>'+diff(tDef,yDef)+'</b><span>تغییر تراز انرژی نسبت به دیروز</span></div>'+
- '<div class="metric"><b>'+faNum(tEx,0)+'</b><span>کالری فعالیت ثبت‌شده امروز</span></div>'+
- '<div class="metric"><b>'+faNum(yEx,0)+'</b><span>کالری فعالیت ثبت‌شده دیروز</span></div>'+
- '<div class="metric"><b>'+diff(tEx,yEx)+'</b><span>تغییر کالری فعالیت</span></div>'+
+ '<div class="metric"><b>'+fmt(tExRows.length?tEx:null)+'</b><span>کالری فعالیت ثبت‌شده امروز</span></div>'+
+ '<div class="metric"><b>'+fmt(yExRows.length?yEx:null)+'</b><span>کالری فعالیت ثبت‌شده دیروز</span></div>'+
+ '<div class="metric"><b>'+diff(tExRows.length?tEx:null,yExRows.length?yEx:null)+'</b><span>تغییر کالری فعالیت</span></div>'+
  '<div class="metric"><b>'+fmt(tW?tW.kg:null)+'</b><span>وزن ثبت‌شده امروز (کیلو)</span></div>'+
  '<div class="metric"><b>'+fmt(yW?yW.kg:null)+'</b><span>وزن ثبت‌شده دیروز (کیلو)</span></div>'+
  '<div class="metric"><b>'+diff(tW?tW.kg:null,yW?yW.kg:null)+'</b><span>تغییر وزن روزانه (کیلو)</span></div>'+
