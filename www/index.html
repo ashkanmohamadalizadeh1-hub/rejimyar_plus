@@ -3,57 +3,88 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>رژیم‌یار</title>
+<meta name="theme-color" content="#237a46">
+<title>رژیم‌یار | نسخه دوم</title>
 <style>
-body{font-family:sans-serif;margin:0;background:#f4f7f4;color:#222}
-header{background:#2e7d32;color:#fff;padding:14px;text-align:center;font-size:20px}
-.card{background:#fff;margin:10px;padding:12px;border-radius:12px;box-shadow:0 1px 4px #0002}
-h3{margin:0 0 8px;color:#2e7d32}
-label{display:block;margin:6px 0 2px;font-size:14px}
-input,select{width:100%;padding:9px;font-size:16px;border:1px solid #bbb;border-radius:8px;box-sizing:border-box}
-.row{display:flex;gap:8px}.row>div{flex:1}
-.food{border-bottom:1px solid #eee;padding:8px 0}
-.food b{font-size:16px}
-.nums{font-size:13px;color:#555;margin-top:3px}
-.walk{font-size:14px;color:#c62828;margin-top:3px}
+*{box-sizing:border-box}body{font-family:Tahoma,Arial,sans-serif;margin:0;background:#f3f7f4;color:#203027;line-height:1.7}
+header{background:#237a46;color:white;padding:18px 12px;text-align:center;font-size:22px;font-weight:bold}
+.sub{font-size:12px;font-weight:normal;opacity:.9}.wrap{max-width:760px;margin:auto;padding:8px}
+.card{background:#fff;margin:12px 0;padding:16px;border-radius:15px;box-shadow:0 2px 9px #163c2012}
+h3{margin:0 0 12px;color:#237a46;font-size:17px}
+label{display:block;margin:7px 0 4px;font-size:13px;color:#405248}
+input,select,button{width:100%;padding:11px;font-size:15px;border:1px solid #cbd7ce;border-radius:9px;background:#fff;color:#203027}
+.row{display:grid;grid-template-columns:1fr 1fr;gap:10px}.btn{background:#237a46;color:#fff;border:0;font-weight:bold;margin-top:12px;cursor:pointer}
+.results{display:grid;grid-template-columns:1fr 1fr;gap:9px}.metric{background:#eff7f0;border-radius:11px;padding:12px;text-align:center}.metric b{display:block;font-size:21px;color:#176b3a}.metric span{font-size:12px;color:#506257}
+.note{font-size:12px;color:#66756b}.food{border-bottom:1px solid #edf0ed;padding:10px 0}.nums{font-size:13px;color:#526258}.walk{font-size:13px;color:#a34b2c}
+.mealrow{display:grid;grid-template-columns:1fr 85px 65px;gap:7px;align-items:center;margin:8px 0}.mealrow button{padding:8px;background:#fff1ef;color:#a33;border:0}
+#mealList{margin-top:8px}.pill{display:inline-block;background:#eaf4ec;border-radius:20px;padding:3px 9px;font-size:12px;margin:2px}
+@media(max-width:420px){.row,.results{grid-template-columns:1fr 1fr}.mealrow{grid-template-columns:1fr 72px 56px}}
 </style>
 </head>
 <body>
-<header>🥗 رژیم‌یار</header>
-
-<div class="card">
-<h3>اطلاعات شخصی</h3>
+<header>🥗 رژیم‌یار <div class="sub">نسخه دوم · محاسبه انرژی و ثبت وعده‌ها</div></header>
+<main class="wrap">
+<section class="card">
+<h3>۱) مشخصات و هدف</h3>
 <div class="row">
-<div><label>وزن (کیلو)</label><input id="w" type="number" value="70"></div>
-<div><label>قد (سانتی‌متر)</label><input id="h" type="number" value="170"></div>
+<div><label for="age">سن (سال)</label><input id="age" type="number" min="15" max="100" value="31"></div>
+<div><label for="sex">جنسیت</label><select id="sex"><option value="male">مرد</option><option value="female">زن</option></select></div>
+<div><label for="w">وزن (کیلوگرم)</label><input id="w" type="number" min="25" max="300" step=".1" value="70"></div>
+<div><label for="h">قد (سانتی‌متر)</label><input id="h" type="number" min="100" max="230" value="170"></div>
 </div>
-<div id="bmi" class="nums" style="font-size:15px;margin-top:8px"></div>
-</div>
-
-<div class="card">
-<h3>تردمیل</h3>
-<label>سرعت راه رفتن</label>
-<select id="sp">
-<option value="3">۳ کیلومتر بر ساعت</option>
-<option value="4">۴ کیلومتر بر ساعت</option>
-<option value="5" selected>۵ کیلومتر بر ساعت</option>
-<option value="6">۶ کیلومتر بر ساعت</option>
-<option value="8">۸ کیلومتر بر ساعت (دویدن)</option>
+<label for="activity">سطح فعالیت روزانه</label>
+<select id="activity">
+<option value="1.2">کم‌تحرک (کار نشسته، ورزش کم)</option>
+<option value="1.375">سبک (ورزش سبک ۱ تا ۳ روز در هفته)</option>
+<option value="1.55" selected>متوسط (ورزش متوسط ۳ تا ۵ روز)</option>
+<option value="1.725">زیاد (تمرین سنگین ۶ تا ۷ روز)</option>
+<option value="1.9">خیلی زیاد (فعالیت بدنی سنگین یا کار فیزیکی)</option>
 </select>
+<label for="goal">هدف</label>
+<select id="goal"><option value="lose">کاهش وزن تدریجی</option><option value="maintain" selected>حفظ وزن</option><option value="gain">افزایش وزن تدریجی</option></select>
+<button class="btn" id="calc">محاسبه برنامه روزانه</button>
+<div id="profileError" class="note" role="status"></div>
+</section>
+<section class="card">
+<h3>۲) برآورد انرژی روزانه</h3>
+<div class="results">
+<div class="metric"><b id="bmr">—</b><span>سوخت‌وساز پایه (BMR)</span></div>
+<div class="metric"><b id="tdee">—</b><span>مصرف روزانه با فعالیت (TDEE)</span></div>
+<div class="metric"><b id="target">—</b><span>هدف کالری روزانه</span></div>
+<div class="metric"><b id="bmi">—</b><span>شاخص توده بدنی (BMI)</span></div>
 </div>
-
-<div class="card">
-<h3>غذاها</h3>
+<h3 style="margin-top:16px">تقسیم پیشنهادی درشت‌مغذی‌ها</h3>
+<div class="results">
+<div class="metric"><b id="protein">—</b><span>پروتئین (گرم در روز)</span></div>
+<div class="metric"><b id="carbs">—</b><span>کربوهیدرات (گرم در روز)</span></div>
+<div class="metric"><b id="fat">—</b><span>چربی (گرم در روز)</span></div>
+<div class="metric"><b id="healthy">—</b><span>سقف وزن متناظر با BMI ۲۴٫۹ (کیلو)</span></div>
+</div>
+<p class="note">محاسبات برآوردی‌اند و بر اساس فرمول Mifflin–St Jeor انجام می‌شوند. نیاز واقعی با ترکیب بدن، شرایط پزشکی و میزان فعالیت تفاوت دارد.</p>
+</section>
+<section class="card">
+<h3>۳) ثبت خوراکی‌های امروز</h3>
 <div class="row">
-<div><label>جستجو</label><input id="q" placeholder="مثلاً خرما"></div>
-<div><label>مقدار (گرم)</label><input id="g" type="number" value="100"></div>
+<div><label for="q">جستجوی غذا</label><input id="q" placeholder="مثلاً برنج یا خرما"></div>
+<div><label for="g">مقدار (گرم)</label><input id="g" type="number" min="1" value="100"></div>
 </div>
 <div id="list"></div>
-<div class="nums" style="margin-top:8px">مقادیر تقریبی بر پایهٔ USDA FoodData Central است.</div>
+<div id="mealList"></div>
+<div class="results" style="margin-top:12px">
+<div class="metric"><b id="eaten">۰</b><span>کالری ثبت‌شده امروز</span></div>
+<div class="metric"><b id="remaining">—</b><span>کالری باقی‌مانده از هدف</span></div>
 </div>
-
+<button class="btn" id="clearMeals" type="button">پاک‌کردن ثبت‌های امروز</button>
+<p class="note">فهرست غذایی فعلی محدود است؛ اعداد تقریبی‌اند و با نوع پخت، برند و دستور غذا تغییر می‌کنند.</p>
+</section>
+<section class="card">
+<h3>۴) تخمین تردمیل</h3>
+<label for="sp">سرعت</label>
+<select id="sp"><option value="3">۳ کیلومتر بر ساعت</option><option value="4">۴ کیلومتر بر ساعت</option><option value="5" selected>۵ کیلومتر بر ساعت</option><option value="6">۶ کیلومتر بر ساعت</option><option value="8">۸ کیلومتر بر ساعت (دویدن)</option></select>
+<div id="walkInfo" class="nums"></div>
+</section>
+</main>
 <script>
-// [نام, کالری, قند, پروتئین, چربی] در هر ۱۰۰ گرم
 const F=[
 ["خرما",277,66,1.8,0.2],["سیب",52,10.4,0.3,0.2],["موز",89,12.2,1.1,0.3],
 ["هندوانه",30,6.2,0.6,0.2],["خیار",15,1.7,0.7,0.1],["نان",275,2,9,1],
@@ -66,27 +97,56 @@ const F=[
 ];
 const MET={3:2.5,4:3,5:3.5,6:4.5,8:8.3};
 const $=id=>document.getElementById(id);
-function bmi(){
- const w=+$("w").value,h=+$("h").value/100;
- if(!w||!h){$("bmi").textContent="";return}
- const b=w/(h*h);
- let c=b<18.5?"کم‌وزن":b<25?"طبیعی":b<30?"اضافه‌وزن":"چاق";
- const max=24.9*h*h, over=w-max;
- $("bmi").innerHTML="BMI: <b>"+b.toFixed(1)+"</b> ("+c+")<br>سقف وزن سالم: "+max.toFixed(1)+" کیلو"+
- (over>0?"<br>اضافه‌وزن: "+over.toFixed(1)+" کیلو":"");
+let meals=[];
+function calc(){
+ const age=+$("age").value,w=+$("w").value,h=+$("h").value,sex=$("sex").value,act=+$("activity").value,goal=$("goal").value;
+ if(!Number.isFinite(age)||age<15||age>100||!w||w<25||w>300||!h||h<100||h>230){$("profileError").textContent="لطفاً سن، وزن و قد معتبر وارد کن.";return}
+ $("profileError").textContent="";
+ const bmr=10*w+6.25*h-5*age+(sex==="male"?5:-161);
+ const tdee=bmr*act;
+ // تغییر هدف محافظه‌کارانه؛ حداقل کالری به‌عنوان هشدار ایمنی، نه نسخه درمانی
+ let target=tdee+(goal==="lose"?-400:goal==="gain"?250:0);
+ const floor=sex==="male"?1500:1200;
+ if(target<floor){target=floor;$("profileError").textContent="برای جلوگیری از هدف کالری بیش‌ازحد پایین، مقدار هدف محدود شده است؛ برای برنامه دقیق‌تر با متخصص تغذیه مشورت کن."}
+ const bmi=w/((h/100)**2),healthy=24.9*((h/100)**2);
+ const protein=w*(goal==="gain"?1.6:1.4),fat=target*.28/9,carbs=Math.max(0,(target-protein*4-fat*9)/4);
+ $("bmr").textContent=Math.round(bmr).toLocaleString("fa-IR");
+ $("tdee").textContent=Math.round(tdee).toLocaleString("fa-IR");
+ $("target").textContent=Math.round(target).toLocaleString("fa-IR");
+ $("bmi").textContent=bmi.toFixed(1).replace(".", "٫");
+ $("protein").textContent=Math.round(protein).toLocaleString("fa-IR");
+ $("fat").textContent=Math.round(fat).toLocaleString("fa-IR");
+ $("carbs").textContent=Math.round(carbs).toLocaleString("fa-IR");
+ $("healthy").textContent=healthy.toFixed(1).replace(".", "٫");
+ updateTotals();
 }
-function render(){
- bmi();
- const w=+$("w").value||70,g=+$("g").value||100,q=$("q").value.trim();
- const kpm=MET[$("sp").value]*w*3.5/200;
- $("list").innerHTML=F.filter(f=>f[0].includes(q)).map(f=>{
-  const k=f[1]*g/100,min=Math.round(k/kpm);
-  return `<div class="food"><b>${f[0]}</b> — ${Math.round(k)} کالری
-  <div class="nums">قند ${(f[2]*g/100).toFixed(1)}g | پروتئین ${(f[3]*g/100).toFixed(1)}g | چربی ${(f[4]*g/100).toFixed(1)}g</div>
-  <div class="walk">🚶 ${min} دقیقه تردمیل</div></div>`}).join("");
+function renderFoods(){
+ const q=$("q").value.trim(),g=Math.max(1,+$("g").value||100);
+ $("list").innerHTML=F.filter(f=>f[0].includes(q)).map((f,i)=>{
+ const kcal=f[1]*g/100;
+ return '<div class="food"><b>'+f[0]+'</b> — '+Math.round(kcal)+' کالری'+
+ '<div class="nums">قند '+(f[2]*g/100).toFixed(1)+' گرم | پروتئین '+(f[3]*g/100).toFixed(1)+' گرم | چربی '+(f[4]*g/100).toFixed(1)+' گرم</div>'+
+ '<button type="button" data-food="'+F.indexOf(f)+'" style="margin-top:6px;padding:7px;background:#eaf4ec;border:0;color:#176b3a">افزودن به وعده‌های امروز</button></div>';
+ }).join("")||'<p class="note">موردی پیدا نشد.</p>';
 }
-["w","h","sp","q","g"].forEach(i=>$(i).addEventListener("input",render));
-render();
+function updateTotals(){
+ const eaten=meals.reduce((s,m)=>s+m.kcal,0),target=+$("target").textContent.replace(/[^0-9]/g,"")||0;
+ $("eaten").textContent=Math.round(eaten).toLocaleString("fa-IR");
+ $("remaining").textContent=target?Math.round(target-eaten).toLocaleString("fa-IR"):"—";
+ $("mealList").innerHTML=meals.map((m,i)=>'<div class="food">'+m.name+' · '+m.grams+' گرم · '+Math.round(m.kcal)+' کالری <button data-remove="'+i+'" style="width:auto;padding:4px 9px;margin-right:6px">حذف</button></div>').join("");
+}
+function updateWalk(){
+ const w=+$("w").value||70,sp=$("sp").value,kpm=MET[sp]*w*3.5/200;
+ $("walkInfo").textContent="تخمین مصرف انرژی: حدود "+Math.round(kpm*30)+" کالری در ۳۰ دقیقه برای وزن فعلی. مقدار واقعی به شیب، آمادگی جسمانی و شرایط بدن بستگی دارد.";
+}
+$("calc").addEventListener("click",calc);
+["age","sex","w","h","activity","goal"].forEach(id=>$(id).addEventListener("change",()=>{calc();updateWalk()}));
+$("q").addEventListener("input",renderFoods);$("g").addEventListener("input",renderFoods);
+$("sp").addEventListener("change",updateWalk);
+$("list").addEventListener("click",e=>{const b=e.target.closest("[data-food]");if(!b)return;const f=F[+b.dataset.food],grams=Math.max(1,+$("g").value||100);meals.push({name:f[0],grams,kcal:f[1]*grams/100});updateTotals()});
+$("mealList").addEventListener("click",e=>{const b=e.target.closest("[data-remove]");if(!b)return;meals.splice(+b.dataset.remove,1);updateTotals()});
+$("clearMeals").addEventListener("click",()=>{meals=[];updateTotals()});
+calc();renderFoods();updateWalk();
 </script>
 </body>
 </html>
