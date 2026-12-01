@@ -179,7 +179,66 @@ function updateTotals(){
  $("calorieBar").style.width=pct+"%";
  $("progressLabel").textContent=target?(eaten>target?"از هدف روزانه عبور کردی":pct+"٪ از هدف"):"ابتدا برنامه روزانه را محاسبه کن";
  $("mealList").innerHTML=meals.map((m,i)=>'<div class="food">'+m.name+' · '+m.grams+' گرم · '+Math.round(m.kcal)+' کالری <button data-remove="'+i+'" style="width:auto;padding:4px 9px;margin-right:6px">حذف</button></div>').join("");
+ saveCalorieDay();
 }
+
+const STORE={weights:"rejimyar_weights_v1",calories:"rejimyar_calories_v1",goal:"rejimyar_weight_goal_v1"};
+function readStore(key){try{return JSON.parse(localStorage.getItem(key)||"[]")}catch(e){return []}}
+function writeStore(key,value){try{localStorage.setItem(key,JSON.stringify(value));return true}catch(e){return false}}
+let weightRecords=readStore(STORE.weights),calorieRecords=readStore(STORE.calories);
+function todayKey(){const d=new Date();return d.getFullYear()+"-"+String(d.getMonth()+1).padStart(2,"0")+"-"+String(d.getDate()).padStart(2,"0")}
+function faNum(n,d=1){return Number(n).toLocaleString("fa-IR",{maximumFractionDigits:d})}
+function drawProgress(){
+ const latest=weightRecords.length?weightRecords[weightRecords.length-1]:null;
+ const goal=Number($("weightGoal").value)||Number(localStorage.getItem(STORE.goal))||0;
+ if(latest){$("weightLatest").textContent=faNum(latest.kg)+" کیلو";$("weightNow").value=latest.kg}
+ else $("weightLatest").textContent="—";
+ if(goal&&latest){const gap=latest.kg-goal;$("weightGap").textContent=gap===0?"به هدف رسیدی":faNum(Math.abs(gap))+" کیلو "+(gap>0?"تا کاهش":"تا افزایش")}
+ else $("weightGap").textContent="—";
+ $("weightStatus").textContent=weightRecords.length?("تعداد ثبت‌ها: "+faNum(weightRecords.length)+" · آخرین تاریخ: "+weightRecords[weightRecords.length-1].date):"هنوز وزنی ثبت نشده است.";
+ if(weightRecords.length<2){$("weightChart").innerHTML='<p class="note">برای نمایش روند، حداقل دو بار وزن در روزهای متفاوت ثبت کن.</p>'}
+ else{
+  const data=weightRecords.slice(-10),vals=data.map(x=>x.kg),min=Math.min(...vals)-1,max=Math.max(...vals)+1,range=max-min||1;
+  const pts=data.map((x,i)=>({x:24+i*(292/Math.max(1,data.length-1)),y:104-(x.kg-min)/range*76,v:x.kg,date:x.date}));
+  const poly=pts.map(p=>p.x+","+p.y).join(" ");
+  $("weightChart").innerHTML='<svg viewBox="0 0 340 142" role="img" aria-label="نمودار روند وزن"><line x1="20" y1="104" x2="320" y2="104" stroke="#dce9df"/><line x1="20" y1="65" x2="320" y2="65" stroke="#e8f0ea" stroke-dasharray="3 4"/><line x1="20" y1="27" x2="320" y2="27" stroke="#e8f0ea" stroke-dasharray="3 4"/><polyline points="'+poly+'" fill="none" stroke="#218653" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>'+pts.map(p=>'<circle cx="'+p.x+'" cy="'+p.y+'" r="4" fill="#218653"/><text x="'+p.x+'" y="'+(p.y-9)+'" font-size="9" text-anchor="middle" fill="#315a40">'+faNum(p.v)+'</text><text x="'+p.x+'" y="124" font-size="8" text-anchor="middle" fill="#75847a">'+p.date.slice(5)+'</text>').join("")+'</svg>';
+ }
+ const recent=calorieRecords.slice(-7),maxC=Math.max(1,...recent.map(x=>x.kcal));
+ $("calorieChart").innerHTML=recent.length?recent.map(x=>'<div class="calorie-day"><b>'+faNum(x.kcal,0)+'</b><div class="bar" style="height:'+Math.max(4,x.kcal/maxC*66)+'px"></div><small>'+x.date.slice(5)+'</small></div>').join(""):'<p class="note">با ثبت خوراکی‌ها، روند کالری روزانه اینجا نمایش داده می‌شود.</p>';
+}
+function saveWeight(){
+ const kg=Number($("weightNow").value),goal=Number($("weightGoal").value);
+ if(!kg||kg<25||kg>300){$("weightStatus").textContent="لطفاً وزن معتبر بین ۲۵ تا ۳۰۰ کیلوگرم وارد کن.";return}
+ if(goal&&(goal<25||goal>300)){$("weightStatus").textContent="وزن هدف باید بین ۲۵ تا ۳۰۰ کیلوگرم باشد.";return}
+ const date=todayKey(),old=weightRecords.findIndex(x=>x.date===date);
+ if(old>=0)weightRecords[old].kg=kg;else weightRecords.push({date,kg});
+ weightRecords.sort((a,b)=>a.date.localeCompare(b.date));
+ if(!writeStore(STORE.weights,weightRecords)){$("weightStatus").textContent="ذخیره‌سازی در این مرورگر در دسترس نیست.";return}
+ if(goal)localStorage.setItem(STORE.goal,String(goal));
+ $("w").value=kg;calc();drawProgress();$("weightStatus").textContent="وزن امروز با موفقیت ثبت شد.";
+}
+function saveCalorieDay(){
+ const date=todayKey(),kcal=Math.round(meals.reduce((sum,m)=>sum+m.kcal,0)),i=calorieRecords.findIndex(x=>x.date===date);
+ if(i>=0)calorieRecords[i].kcal=kcal;else calorieRecords.push({date,kcal});
+ calorieRecords.sort((a,b)=>a.date.localeCompare(b.date));calorieRecords=calorieRecords.slice(-30);
+ writeStore(STORE.calories,calorieRecords);drawProgress();
+}
+function helperReply(){
+ const q=($("aiQuestion").value||"").trim().toLocaleLowerCase("fa");
+ const latest=weightRecords.length?weightRecords[weightRecords.length-1].kg:Number($("w").value)||0;
+ const goal=Number($("weightGoal").value)||Number(localStorage.getItem(STORE.goal))||0;
+ const kcal=Math.round(meals.reduce((sum,m)=>sum+m.kcal,0));
+ let answer="";
+ if(!q||q.includes("تحلیل")||q.includes("وضعیت")){
+  answer="گزارش امروزت:\n• کالری ثبت‌شده: "+faNum(kcal,0)+" کیلوکالری.\n• هدف کالری روزانه: "+($("target").textContent||"هنوز محاسبه نشده")+" کیلوکالری.\n• آخرین وزن ثبت‌شده: "+(latest?faNum(latest)+" کیلوگرم":"هنوز ثبت نشده")+".\n"+(goal?"• وزن هدف: "+faNum(goal)+" کیلوگرم.\n":"")+"برای تحلیل روند وزن، چند ثبت در روزهای مختلف لازم است.";
+ }else if(q.includes("پروتئین")) answer="برای تأمین پروتئین می‌توانی از تخم‌مرغ، ماست یونانی، شیر، مرغ، ماهی، حبوبات و سویا استفاده کنی. مقدار مناسب به وزن، تمرین و وضعیت سلامت بستگی دارد؛ عدد بخش درشت‌مغذی‌ها در برنامه فقط یک برآورد عمومی است.";
+ else if(q.includes("کالری")||q.includes("غذا")||q.includes("چی بخورم")) answer="برای انتخاب غذا، ترکیبی از منبع پروتئین، سبزیجات یا میوه، و نان/برنج یا غلات در نظر بگیر. مقدار روغن، سس و نوشیدنی شیرین را هم ثبت کن؛ این موارد گاهی از قلم می‌افتند. تا این لحظه "+faNum(kcal,0)+" کالری ثبت کرده‌ای.";
+ else if(q.includes("کاهش")||q.includes("لاغر")||q.includes("کم کنم")) answer="برای کاهش وزن پایدار، روند آرام و قابل‌ادامه بهتر از محدودیت شدید است. وعده‌ها را ثبت کن، پروتئین و فیبر کافی داشته باش، فعالیت منظم و خواب مناسب را حفظ کن و به میانگین وزن چند هفته توجه کن؛ نوسان روزانه طبیعی است.";
+ else if(q.includes("افزایش")||q.includes("چاق")||q.includes("وزن بگیر")) answer="برای افزایش وزن تدریجی، وعده‌ها و میان‌وعده‌های مغذی را منظم‌تر کن؛ مغزها، لبنیات، تخم‌مرغ، حبوبات و غلات می‌توانند کمک کنند. تمرین مقاومتی و خواب کافی هم مهم‌اند؛ از افزایش ناگهانی و افراطی کالری پرهیز کن.";
+ else answer="سؤالت رو دریافت کردم. در این نسخه می‌تونم درباره ثبت غذا، کالری، پروتئین، کاهش یا افزایش وزن و روند ثبت‌ها راهنمایی اولیه بدم. برای پاسخ دقیق‌تر، موضوعت رو مشخص‌تر بنویس.";
+ $("aiReply").textContent=answer;
+}
+
 function updateWalk(){
  const w=+$("w").value||70,sp=$("sp").value,kpm=MET[sp]*w*3.5/200;
  $("walkInfo").textContent="تخمین مصرف انرژی: حدود "+Math.round(kpm*30)+" کالری در ۳۰ دقیقه برای وزن فعلی. مقدار واقعی به شیب، آمادگی جسمانی و شرایط بدن بستگی دارد.";
@@ -191,7 +250,11 @@ $("sp").addEventListener("change",updateWalk);
 $("list").addEventListener("click",e=>{const b=e.target.closest("[data-food]");if(!b)return;const f=F[+b.dataset.food],grams=Math.max(1,+$("g").value||100);meals.push({name:f[0],grams,kcal:f[1]*grams/100});updateTotals()});
 $("mealList").addEventListener("click",e=>{const b=e.target.closest("[data-remove]");if(!b)return;meals.splice(+b.dataset.remove,1);updateTotals()});
 $("clearMeals").addEventListener("click",()=>{meals=[];updateTotals()});
-calc();renderFoods();updateWalk();
+$("saveWeight").addEventListener("click",saveWeight);
+$("askAI").addEventListener("click",helperReply);
+$("analyzeAI").addEventListener("click",()=>{$("aiQuestion").value="تحلیل وضعیت";helperReply()});
+$("weightGoal").value=localStorage.getItem(STORE.goal)||"";
+calc();renderFoods();updateWalk();drawProgress();
 </script>
 <nav class="bottom-nav" aria-label="ناوبری اصلی">
 <a href="#profile"><b>👤</b>مشخصات</a>
