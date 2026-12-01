@@ -60,7 +60,20 @@ input:focus,select:focus{outline:2px solid #9bd5b2;border-color:#45a66c}
 .bottom-nav a:active,.bottom-nav a:hover{background:#eaf6ee;color:#176b43}
 @media(min-width:650px){.wrap{padding:12px 18px}.card{padding:22px}.bottom-nav{max-width:560px;left:50%;right:auto;transform:translateX(-50%);width:calc(100% - 24px);border:1px solid #e5ece7;border-bottom:0;border-radius:18px 18px 0 0}}
 @media(max-width:420px){.today-chip{font-size:9px;padding:5px 8px}.card{padding:15px;border-radius:17px}.brand-copy strong{font-size:19px}}
-.chart-title{display:block;color:#385544;font-size:13px;margin:16px 0 8px}.chart-area{min-height:145px;background:#f8fcf9;border:1px solid #e6efe8;border-radius:14px;padding:8px;overflow:hidden}.chart-area svg{width:100%;height:auto;display:block}.calorie-chart{display:flex;align-items:flex-end;gap:8px;min-height:125px;padding:12px 8px;background:#f8fcf9;border:1px solid #e6efe8;border-radius:14px;overflow-x:auto}.calorie-day{min-width:36px;flex:1;display:flex;flex-direction:column;align-items:center;justify-content:flex-end;gap:5px;height:100px}.calorie-day .bar{width:22px;min-height:3px;border-radius:7px 7px 2px 2px;background:linear-gradient(180deg,#4dbb7c,#16784b)}.calorie-day small{font-size:9px;color:#718078;white-space:nowrap}.calorie-day b{font-size:9px;color:#385544}.ai-card{border:1px solid #dceee2;background:linear-gradient(145deg,#fff,#f3fbf5)}.ai-heading{display:flex;align-items:center;gap:10px}.ai-heading h3{margin:0}.ai-heading h3:before{display:none}.ai-icon{width:42px;height:42px;display:grid;place-items:center;border-radius:14px;background:#e1f4e7;color:#16804b;font-size:23px}.ai-reply{background:#fff;border:1px solid #e2eee5;border-radius:14px;padding:13px;margin:12px 0;font-size:13px;line-height:1.9;white-space:pre-line}.ai-secondary{background:#e8f5ec;color:#176b43;border:1px solid #d6ebdc;margin-top:8px;font-weight:bold}</style>
+.chart-title{display:block;color:#385544;font-size:13px;margin:16px 0 8px}.chart-area{min-height:145px;background:#f8fcf9;border:1px solid #e6efe8;border-radius:14px;padding:8px;overflow:hidden}.chart-area svg{width:100%;height:auto;display:block}.calorie-chart{display:flex;align-items:flex-end;gap:8px;min-height:125px;padding:12px 8px;background:#f8fcf9;border:1px solid #e6efe8;border-radius:14px;overflow-x:auto}.calorie-day{min-width:36px;flex:1;display:flex;flex-direction:column;align-items:center;justify-content:flex-end;gap:5px;height:100px}.calorie-day .bar{width:22px;min-height:3px;border-radius:7px 7px 2px 2px;background:linear-gradient(180deg,#4dbb7c,#16784b)}.calorie-day small{font-size:9px;color:#718078;white-space:nowrap}.calorie-day b{font-size:9px;color:#385544}.ai-card{border:1px solid #dceee2;background:linear-gradient(145deg,#fff,#f3fbf5)}.ai-heading{display:flex;align-items:center;gap:10px}.ai-heading h3{margin:0}.ai-heading h3:before{display:none}.ai-icon{width:42px;height:42px;display:grid;place-items:center;border-radius:14px;background:#e1f4e7;color:#16804b;font-size:23px}.ai-reply{background:#fff;border:1px solid #e2eee5;border-radius:14px;padding:13px;margin:12px 0;font-size:13px;line-height:1.9;white-space:pre-line}.ai-secondary{background:#e8f5ec;color:#176b43;border:1px solid #d6ebdc;margin-top:8px;font-weight:bold}
+/* Photo-led daily meal planner */
+#wlDailyMenu{background:linear-gradient(145deg,#f5fcf7,#eaf7ef);border:1px solid #dceee2;border-radius:20px;padding:14px}
+.meal-photo-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin-top:12px}
+.meal-photo-card{overflow:hidden;background:#fff;border:1px solid #e0eee4;border-radius:17px;box-shadow:0 6px 18px #145c3510}
+.meal-photo-card:last-child{grid-column:1/-1;display:grid;grid-template-columns:minmax(115px,38%) 1fr;align-items:stretch}
+.meal-photo{display:block;width:100%;height:132px;object-fit:cover;background:#e6f2e9}
+.meal-photo-card:last-child .meal-photo{height:100%;min-height:145px}
+.meal-photo-content{padding:11px 12px}
+.meal-photo-heading{display:flex;justify-content:space-between;align-items:center;gap:6px;flex-wrap:wrap}
+.meal-photo-heading b{color:#176b43;font-size:14px}
+.meal-photo-heading span{background:#e8f6ec;color:#176b43;border-radius:20px;padding:3px 8px;font-size:10px;font-weight:bold}
+.meal-photo-content p{font-size:12px;line-height:1.9;margin:7px 0 0;color:#43594a}
+@media(max-width:420px){.meal-photo-grid{gap:8px}.meal-photo{height:108px}.meal-photo-content{padding:9px}.meal-photo-heading b{font-size:12px}.meal-photo-heading span{font-size:9px}.meal-photo-content p{font-size:11px;line-height:1.8}.meal-photo-card:last-child .meal-photo{min-height:135px}}</style>
 </head>
 <body>
 <header class="app-header"><div class="header-inner"><div class="brand-mark">🥗</div><div class="brand-copy"><strong>رژیم‌یار</strong><span>همراه هوشمند تغذیه تو</span></div><span class="today-chip">امروز · برنامه من</span></div></header>
@@ -347,12 +360,18 @@ function wlRenderDailyMenu(target){
  const profileLabel=profile==="pro"?"بدنساز حرفه‌ای · راهنمای عمومی":profile==="amateur"?"بدنساز آماتور":"فرد عادی";
  const trainingDays=$("trainingDays")?Number($("trainingDays").value):0;
  const training=$("todayTraining")&&$("todayTraining").value==="train"&&profile!=="general";
+ const mealPhotos=[
+  "https://images.unsplash.com/photo-1517673132405-a56a62b18caf?auto=format&fit=crop&w=900&q=82",
+  "https://images.unsplash.com/photo-1490474418585-ba9bad8fd0ea?auto=format&fit=crop&w=900&q=82",
+  "https://images.unsplash.com/photo-1546069901-ba9599a7e63c?auto=format&fit=crop&w=900&q=82",
+  "https://images.unsplash.com/photo-1505576399279-565b52d4ac71?auto=format&fit=crop&w=900&q=82",
+  "https://images.unsplash.com/photo-1547592180-85f173990554?auto=format&fit=crop&w=900&q=82"
+ ];
  const rows=WL_MENU.map((meal,i)=>{
   const choice=(dayIndex+wlMenuOffset*(i+1)+i*2)%meal.items.length;
-  const share=meal.share;
-  return '<div class="food"><b>'+meal.title+'</b> · حدود '+faNum(Math.round(target*share),0)+' کیلوکالری<br>'+meal.items[choice]+'</div>';
+  return '<article class="meal-photo-card"><img class="meal-photo" src="'+mealPhotos[i]+'" alt="تصویر پیشنهادی '+meal.title+'" loading="lazy" referrerpolicy="no-referrer" onerror="this.style.display=\'none\'"><div class="meal-photo-content"><div class="meal-photo-heading"><b>'+meal.title+'</b><span>حدود '+faNum(Math.round(target*meal.share),0)+' کیلوکالری</span></div><p>'+meal.items[choice]+'</p></div></article>';
  }).join("");
- el.innerHTML='<p class="note">گروه برنامه: <b>'+profileLabel+'</b> · تمرین هفتگی: '+faNum(trainingDays,0)+' روز · '+(training?"امروز روز تمرین است":"امروز روز استراحت یا فعالیت عادی است")+' · سهم‌ها بر اساس هدف انرژی محاسبه شده‌اند.</p>'+rows+'<p class="note">برای بدنسازان، این منو فقط پیشنهاد عمومی است؛ مقدار پروتئین و انرژی نهایی باید با وضعیت سلامت و برنامه تمرین واقعی تطبیق داده شود.</p>';
+ el.innerHTML='<p class="note">گروه برنامه: <b>'+profileLabel+'</b> · تمرین هفتگی: '+faNum(trainingDays,0)+' روز · '+(training?"امروز روز تمرین است":"امروز روز استراحت یا فعالیت عادی است")+' · سهم‌ها بر اساس هدف انرژی محاسبه شده‌اند.</p><div class="meal-photo-grid">'+rows+'</div><p class="note">عکس‌ها برای نمایش نمونه نوع وعده‌اند و ممکن است دقیقاً با دستور پخت یا ترکیب مواد نوشته‌شده یکسان نباشند. برای بدنسازان، این منو فقط پیشنهاد عمومی است؛ مقدار پروتئین و انرژی نهایی باید با وضعیت سلامت و برنامه تمرین واقعی تطبیق داده شود.</p>';
 }
 function wlRenderPlan(){
  const t=Number(($( "target").textContent||"").replace(/[۰-۹]/g,d=>"۰۱۲۳۴۵۶۷۸۹".indexOf(d)).replace(/[^0-9.]/g,""))||0;
