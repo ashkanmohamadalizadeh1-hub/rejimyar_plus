@@ -106,7 +106,44 @@ input:focus,select:focus{outline:2px solid #9bd5b2;border-color:#45a66c}
 </div>
 <p class="note">محاسبات برآوردی‌اند و بر اساس فرمول Mifflin–St Jeor انجام می‌شوند. نیاز واقعی با ترکیب بدن، شرایط پزشکی و میزان فعالیت تفاوت دارد.</p>
 </section>
-<section class="card" id="weightTracker"><h3>۳) پیگیری وزن و هدف</h3><p class="note">وزن را ترجیحاً صبح و در شرایط مشابه ثبت کن تا روند واقعی بهتر دیده شود.</p><div class="row"><div><label for="weightNow">وزن امروز (کیلوگرم)</label><input id="weightNow" type="number" min="25" max="300" step=".1" placeholder="مثلاً ۷۲"></div><div><label for="weightGoal">وزن هدف (کیلوگرم)</label><input id="weightGoal" type="number" min="25" max="300" step=".1" placeholder="مثلاً ۶۸"></div></div><button class="btn" id="saveWeight" type="button">ثبت وزن امروز</button><p id="weightStatus" class="note" role="status">هنوز وزنی ثبت نشده است.</p><div class="results"><div class="metric"><b id="weightLatest">—</b><span>آخرین وزن ثبت‌شده</span></div><div class="metric"><b id="weightGap">—</b><span>فاصله تا وزن هدف</span></div></div><div class="progress-panel"><div class="progress-heading"><strong>زمان تخمینی رسیدن به هدف کاهش وزن</strong><span>برآورد تقریبی</span></div><div class="results"><div class="metric"><b id="estimateDays">—</b><span>روز تخمینی</span></div><div class="metric"><b id="estimateWeeks">—</b><span>هفته تخمینی</span></div></div><p id="estimateNote" class="note">وزن فعلی و هدف را وارد کن و برنامه کالری را محاسبه کن.</p></div></section><section class="card" id="charts"><h3>۴) نمودار پیشرفت</h3><strong class="chart-title">روند تغییر وزن</strong><div id="weightChart" class="chart-area"><p class="note">برای نمایش نمودار، حداقل دو بار وزن ثبت کن.</p></div><strong class="chart-title">کالری مصرفی روزهای اخیر</strong><div id="calorieChart" class="calorie-chart"><p class="note">با ثبت خوراکی‌ها، روند کالری روزانه اینجا نمایش داده می‌شود.</p></div><p class="note">اطلاعات نمودار روی همین مرورگر و دستگاه ذخیره می‌شود؛ با پاک‌کردن داده‌های مرورگر ممکن است از بین برود.</p></section><section class="card" id="history"><h3>۵) حافظه و مقایسه سوابق</h3><p class="note">گزارش وزن و کالری را برای امروز، این هفته یا این ماه ببین و با بازه قبلی مقایسه کن.</p><label for="historyPeriod">بازه گزارش</label><select id="historyPeriod"><option value="day">امروز با دیروز</option><option value="week" selected>این هفته با هفته قبل</option><option value="month">این ماه با ماه قبل</option></select><div id="historyReport" class="progress-panel"><p class="note">با ثبت وزن و خوراکی‌ها، گزارش اینجا ساخته می‌شود.</p></div><p class="note">سوابق روی همین مرورگر و دستگاه ذخیره می‌شوند. برای نگهداری بلندمدت، داده‌های مرورگر را پاک نکن.</p></section><section class="card" id="foods">
+<section class="card" id="weightTracker"><h3>۳) پیگیری وزن و هدف</h3><p class="note">وزن را ترجیحاً صبح و در شرایط مشابه ثبت کن تا روند واقعی بهتر دیده شود.</p><div class="row"><div><label for="weightNow">وزن امروز (کیلوگرم)</label><input id="weightNow" type="number" min="25" max="300" step=".1" placeholder="مثلاً ۷۲"></div><div><label for="weightGoal">وزن هدف (کیلوگرم)</label><input id="weightGoal" type="number" min="25" max="300" step=".1" placeholder="مثلاً ۶۸"></div></div><button class="btn" id="saveWeight" type="button">ثبت وزن امروز</button><p id="weightStatus" class="note" role="status">هنوز وزنی ثبت نشده است.</p><div class="results"><div class="metric"><b id="weightLatest">—</b><span>آخرین وزن ثبت‌شده</span></div><div class="metric"><b id="weightGap">—</b><span>فاصله تا وزن هدف</span></div></div><div class="progress-panel"><div class="progress-heading"><strong>زمان تخمینی رسیدن به هدف کاهش وزن</strong><span>برآورد تقریبی</span></div><div class="results"><div class="metric"><b id="estimateDays">—</b><span>روز تخمینی</span></div><div class="metric"><b id="estimateWeeks">—</b><span>هفته تخمینی</span></div></div><p id="estimateNote" class="note">وزن فعلی و هدف را وارد کن و برنامه کالری را محاسبه کن.</p></div></section><section class="card" id="charts"><h3>۴) نمودار پیشرفت</h3><strong class="chart-title">روند تغییر وزن</strong><div id="weightChart" class="chart-area"><p class="note">برای نمایش نمودار، حداقل دو بار وزن ثبت کن.</p></div><strong class="chart-title">کالری مصرفی روزهای اخیر</strong><div id="calorieChart" class="calorie-chart"><p class="note">با ثبت خوراکی‌ها، روند کالری روزانه اینجا نمایش داده می‌شود.</p></div><p class="note">اطلاعات نمودار روی همین مرورگر و دستگاه ذخیره می‌شود؛ با پاک‌کردن داده‌های مرورگر ممکن است از بین برود.</p></section><section class="card" id="history"><h3>۵) حافظه و مقایسه سوابق</h3><p class="note">گزارش وزن و کالری را برای امروز، این هفته یا این ماه ببین و با بازه قبلی مقایسه کن.</p><label for="historyPeriod">بازه گزارش</label><select id="historyPeriod"><option value="day">امروز با دیروز</option><option value="week" selected>این هفته با هفته قبل</option><option value="month">این ماه با ماه قبل</option></select><div id="historyReport" class="progress-panel"><p class="note">با ثبت وزن و خوراکی‌ها، گزارش اینجا ساخته می‌شود.</p></div><p class="note">سوابق روی همین مرورگر و دستگاه ذخیره می‌شوند. برای نگهداری بلندمدت، داده‌های مرورگر را پاک نکن.</p></section><section class="card" id="weightloss">
+<h3>۶) برنامه کاهش وزن اصولی و مقایسه روزانه</h3>
+<p class="note">این برنامه با وزن، قد، سن، جنسیت و فعالیتی که در مشخصات وارد کرده‌ای تنظیم می‌شود. هدف، کسری انرژی ملایم و قابل‌تداوم است؛ نه گرسنگی یا کاهش وزن سریع.</p>
+<div class="results">
+<div class="metric"><b id="wlTarget">—</b><span>کالری دریافتی پیشنهادی روزانه</span></div>
+<div class="metric"><b id="wlDeficit">—</b><span>کسری پیشنهادی نسبت به TDEE</span></div>
+<div class="metric"><b id="wlRate">۰٫۲۵ تا ۰٫۷۵</b><span>هدف روند هفتگی تقریبی (کیلوگرم)</span></div>
+<div class="metric"><b id="wlActivity">۱۵۰–۳۰۰</b><span>دقیقه فعالیت هوازی در هفته</span></div>
+</div>
+<h4 style="margin-top:16px">الگوی غذایی روزانه پیشنهادی</h4>
+<p class="note">این یک الگوی قابل‌جایگزینی است، نه منوی اجباری. مقدار نان، برنج، روغن و مغزها را با هدف کالری شخصی تنظیم کن؛ کالری غذاها به دستور پخت و وزن واقعی وابسته است.</p>
+<div class="food"><b>صبحانه</b><br>۲ عدد تخم‌مرغ یا یک کاسه ماست یونانی + نان سبوس‌دار (حدود ۶۰ گرم) + خیار و گوجه. قهوه یا چای بدون شکر در صورت تمایل.</div>
+<div class="food"><b>میان‌وعده</b><br>یک عدد میوه کامل + ۱۵ تا ۲۰ گرم مغزها، یا ماست ساده. تنقلات را حذف مطلق نکن؛ مقدارشان را ثبت کن.</div>
+<div class="food"><b>ناهار</b><br>یک سهم پروتئین به اندازه کف دست (مرغ، ماهی، تخم‌مرغ یا حبوبات) + حدود یک پیمانه برنج پخته یا نان متناسب + نصف بشقاب سبزیجات/سالاد؛ روغن و سس را هم حساب کن.</div>
+<div class="food"><b>عصرانه</b><br>عدسی یا خوراک لوبیا در سهم کنترل‌شده، یا میوه و لبنیات. حبوبات هم فیبر دارند و هم مقداری پروتئین.</div>
+<div class="food"><b>شام</b><br>املت کم‌روغن، سوپ جو با مرغ، خوراک لوبیا/قارچ یا سالاد همراه منبع پروتئین؛ نان یا سیب‌زمینی را بر اساس کالری باقی‌مانده تنظیم کن.</div>
+<p class="note">قهوه ساده و نوشیدنی بدون شکر معمولاً کالری کمی دارند؛ شکر، شیر، خامه و سیروپ را جداگانه ثبت کن. رژیم متنوع و قابل‌ادامه از حذف گروه‌های غذایی بهتر است.</p>
+<h4 style="margin-top:16px">ثبت فعالیت و تخمین کالری مصرف‌شده</h4>
+<div class="row"><div><label for="wlExercise">نوع فعالیت</label><select id="wlExercise"><option value="3.5">پیاده‌روی معمولی تا نسبتاً تند</option><option value="4.3">پیاده‌روی تند</option><option value="7">دوچرخه‌سواری متوسط</option><option value="8.3">دویدن آرام</option><option value="5">تمرین با وزنه متوسط</option><option value="5.5">شنا تفریحی</option><option value="3">یوگا / حرکات کششی</option></select></div><div><label for="wlMinutes">مدت فعالیت (دقیقه)</label><input id="wlMinutes" type="number" min="1" max="600" value="30"></div></div>
+<button class="btn" id="wlAddExercise" type="button">ثبت فعالیت امروز</button>
+<p id="wlExerciseStatus" class="note" role="status">برای تخمین، وزن فعلی پروفایل و شدت متوسط فعالیت استفاده می‌شود.</p>
+<div id="wlExerciseList"></div>
+<h4 style="margin-top:16px">مقایسه امروز با روز قبل</h4>
+<p class="note">مقایسه بر اساس داده‌هایی است که واقعاً ثبت کرده‌ای. روز بدون ثبت، صفر فرض نمی‌شود. کالری فعالیت جداگانه نشان داده می‌شود و به TDEE اضافه نمی‌شود تا ورزش دوبار شمرده نشود.</p>
+<div id="wlDailyCompare" class="progress-panel"><p class="note">با ثبت خوراکی یا فعالیت، مقایسه روزانه اینجا نمایش داده می‌شود.</p></div>
+<p class="note">تخمین کالری فعالیت بر پایه مقادیر MET است و با سرعت، شیب، شدت، آمادگی جسمانی و خطای اندازه‌گیری تغییر می‌کند؛ عدد ساعت یا تردمیل هم دقیق قطعی نیست.</p>
+<h4 style="margin-top:16px">منابع علمی و راهنماهای بین‌المللی</h4>
+<ul>
+<li><a href="https://www.cdc.gov/healthy-weight-growth/losing-weight/index.html" target="_blank" rel="noopener">CDC – کاهش وزن تدریجی و پایدار</a></li>
+<li><a href="https://www.niddk.nih.gov/health-information/weight-management/adult-overweight-obesity/eating-physical-activity" target="_blank" rel="noopener">NIH / NIDDK – تغذیه و فعالیت برای مدیریت وزن</a></li>
+<li><a href="https://www.nhs.uk/conditions/overweight-and-obesity/" target="_blank" rel="noopener">NHS – راهنمای کاهش وزن بزرگسالان</a></li>
+<li><a href="https://www.who.int/europe/publications/i/item/9789240014886" target="_blank" rel="noopener">WHO – توصیه‌های فعالیت بدنی</a></li>
+<li><a href="https://pacompendium.com/adult-compendium/" target="_blank" rel="noopener">2024 Adult Compendium – مقادیر MET فعالیت‌ها</a></li>
+<li><a href="https://www.niddk.nih.gov/health-information/weight-management/body-weight-planner/" target="_blank" rel="noopener">NIDDK Body Weight Planner – برنامه‌ریز وزن</a></li>
+</ul>
+<p class="note">این ابزار آموزشی است، نه تشخیص یا نسخه درمانی. در بارداری، شیردهی، زیر ۱۸ سال، سابقه اختلال خوردن یا بیماری‌های مهم، برنامه کاهش وزن باید با متخصص تنظیم شود. اگر ضعف، سرگیجه یا افت عملکرد ایجاد شد، کسری را بیشتر نکن و ارزیابی تخصصی بگیر.</p>
+</section>
+<section class="card" id="foods">
 <h3>۵) ثبت خوراکی‌های امروز</h3>
 <div class="row">
 <div><label for="q">جستجوی غذا</label><input id="q" placeholder="مثلاً برنج یا خرما"></div>
@@ -165,7 +202,7 @@ function calc(){
  $("fat").textContent=Math.round(fat).toLocaleString("fa-IR");
  $("carbs").textContent=Math.round(carbs).toLocaleString("fa-IR");
  $("healthy").textContent=healthy.toFixed(1).replace(".", "٫");
- updateTotals();
+ updateTotals();wlRenderPlan();wlRenderCompare();
 }
 function renderFoods(){
  const q=$("q").value.trim().toLocaleLowerCase("fa"),g=Math.max(1,+$("g").value||100);
@@ -274,6 +311,58 @@ function renderHistory(){
  metric("روزهای دارای ثبت کالری",faNum(a.cs.length,0))+
  '</div>';
 }
+const WL_STORE="rejimyar_exercise_v1";
+let wlExerciseRecords=readStore(WL_STORE);
+const WL_ACTIVITIES=[{name:"پیاده‌روی معمولی تا نسبتاً تند",met:3.5},{name:"پیاده‌روی تند",met:4.3},{name:"دوچرخه‌سواری متوسط",met:7},{name:"دویدن آرام",met:8.3},{name:"تمرین با وزنه متوسط",met:5},{name:"شنا تفریحی",met:5.5},{name:"یوگا / حرکات کششی",met:3}];
+function wlCalories(met,minutes,kg){return Math.max(0,Math.round(met*3.5*kg/200*minutes))}
+function wlDay(date){return wlExerciseRecords.filter(x=>x.date===date)}
+function wlRenderExercise(){
+ const el=$("wlExerciseList");if(!el)return;
+ const rows=wlDay(todayKey());
+ el.innerHTML=rows.length?rows.map((x,i)=>'<div class="food">'+x.name+' · '+faNum(x.minutes,0)+' دقیقه · حدود '+faNum(x.kcal,0)+' کیلوکالری <button type="button" data-wl-remove="'+i+'" style="width:auto;padding:4px 9px;margin-right:6px">حذف</button></div>').join(""):'<p class="note">برای امروز هنوز فعالیتی ثبت نشده است.</p>';
+}
+function wlRenderPlan(){
+ const t=Number(($( "target").textContent||"").replace(/[۰-۹]/g,d=>"۰۱۲۳۴۵۶۷۸۹".indexOf(d)).replace(/[^0-9.]/g,""))||0;
+ const d=Number(($( "tdee").textContent||"").replace(/[۰-۹]/g,d=>"۰۱۲۳۴۵۶۷۸۹".indexOf(d)).replace(/[^0-9.]/g,""))||0;
+ $("wlTarget").textContent=t?faNum(t,0):"—";
+ $("wlDeficit").textContent=t&&d?faNum(Math.max(0,d-t),0):"—";
+}
+function wlRenderCompare(){
+ const el=$("wlDailyCompare");if(!el)return;
+ const today=todayKey(),yesterday=dateKey(new Date(dateObj(today).getFullYear(),dateObj(today).getMonth(),dateObj(today).getDate()-1));
+ const tCal=calorieRecords.find(x=>x.date===today),yCal=calorieRecords.find(x=>x.date===yesterday);
+ const tEx=wlDay(today).reduce((a,x)=>a+x.kcal,0),yEx=wlDay(yesterday).reduce((a,x)=>a+x.kcal,0);
+ const tW=weightRecords.find(x=>x.date===today),yW=weightRecords.find(x=>x.date===yesterday);
+ const tdee=Number(($( "tdee").textContent||"").replace(/[۰-۹]/g,d=>"۰۱۲۳۴۵۶۷۸۹".indexOf(d)).replace(/[^0-9.]/g,""))||0;
+ const fmt=(v)=>v===null||v===undefined?"ثبت نشده":faNum(v,0);
+ const diff=(a,b)=>a===null||a===undefined||b===null||b===undefined?"قابل مقایسه نیست":(a-b>0?"+":"")+faNum(a-b,0);
+ const tDef=tCal&&tdee?tdee-tCal.kcal:null,yDef=yCal&&tdee?tdee-yCal.kcal:null;
+ el.innerHTML='<div class="results">'+
+ '<div class="metric"><b>'+fmt(tCal?tCal.kcal:null)+'</b><span>کالری دریافتی امروز</span></div>'+
+ '<div class="metric"><b>'+fmt(yCal?yCal.kcal:null)+'</b><span>کالری دریافتی دیروز</span></div>'+
+ '<div class="metric"><b>'+diff(tCal?tCal.kcal:null,yCal?yCal.kcal:null)+'</b><span>تغییر دریافت کالری</span></div>'+
+ '<div class="metric"><b>'+fmt(tDef)+'</b><span>کسری/مازاد تخمینی امروز بر اساس TDEE</span></div>'+
+ '<div class="metric"><b>'+fmt(yDef)+'</b><span>کسری/مازاد تخمینی دیروز</span></div>'+
+ '<div class="metric"><b>'+diff(tDef,yDef)+'</b><span>تغییر تراز انرژی نسبت به دیروز</span></div>'+
+ '<div class="metric"><b>'+faNum(tEx,0)+'</b><span>کالری فعالیت ثبت‌شده امروز</span></div>'+
+ '<div class="metric"><b>'+faNum(yEx,0)+'</b><span>کالری فعالیت ثبت‌شده دیروز</span></div>'+
+ '<div class="metric"><b>'+diff(tEx,yEx)+'</b><span>تغییر کالری فعالیت</span></div>'+
+ '<div class="metric"><b>'+fmt(tW?tW.kg:null)+'</b><span>وزن ثبت‌شده امروز (کیلو)</span></div>'+
+ '<div class="metric"><b>'+fmt(yW?yW.kg:null)+'</b><span>وزن ثبت‌شده دیروز (کیلو)</span></div>'+
+ '<div class="metric"><b>'+diff(tW?tW.kg:null,yW?yW.kg:null)+'</b><span>تغییر وزن روزانه (کیلو)</span></div>'+
+ '</div><p class="note">تراز انرژی = TDEE تخمینی منهای کالری خوراکی ثبت‌شده. نوسان وزن یک روزه معمولاً از آب، نمک و محتویات گوارشی هم اثر می‌گیرد؛ برای قضاوت، روند هفتگی مهم‌تر است.</p>';
+}
+function wlAddExercise(){
+ const sel=$("wlExercise"),minutes=Number($("wlMinutes").value),kg=Number($("weightNow").value)||Number($("w").value);
+ if(!kg||minutes<1||minutes>600){$("wlExerciseStatus").textContent="وزن معتبر و مدت فعالیت بین ۱ تا ۶۰۰ دقیقه وارد کن.";return}
+ const met=Number(sel.value),kcal=wlCalories(met,minutes,kg),name=WL_ACTIVITIES.find(x=>x.met===met)?.name||sel.options[sel.selectedIndex].text;
+ wlExerciseRecords.push({date:todayKey(),name,met,minutes,kcal});
+ writeStore(WL_STORE,wlExerciseRecords);
+ $("wlExerciseStatus").textContent="ثبت شد: حدود "+faNum(kcal,0)+" کیلوکالری مصرف انرژی تخمینی.";
+ wlRenderExercise();wlRenderCompare();
+}
+$("wlAddExercise").addEventListener("click",wlAddExercise);
+$("wlExerciseList").addEventListener("click",e=>{const b=e.target.closest("[data-wl-remove]");if(!b)return;const rows=wlDay(todayKey()),item=rows[Number(b.dataset.wlRemove)];if(!item)return;const idx=wlExerciseRecords.indexOf(item);if(idx>=0)wlExerciseRecords.splice(idx,1);writeStore(WL_STORE,wlExerciseRecords);wlRenderExercise();wlRenderCompare()});
 function helperReply(){
  const q=($("aiQuestion").value||"").trim().toLocaleLowerCase("fa");
  const latest=weightRecords.length?weightRecords[weightRecords.length-1].kg:Number($("w").value)||0;
@@ -307,7 +396,8 @@ $("askAI").addEventListener("click",helperReply);
 $("analyzeAI").addEventListener("click",()=>{$("aiQuestion").value="تحلیل وضعیت";helperReply()});
 $("weightGoal").value=localStorage.getItem(STORE.goal)||"";
 $("historyPeriod").addEventListener("change",renderHistory);
-calc();renderFoods();updateWalk();drawProgress();updateTotals();updateEstimate();renderHistory();
+wlRenderPlan();wlRenderExercise();wlRenderCompare();
+calc();renderFoods();updateWalk();drawProgress();updateTotals();updateEstimate();renderHistory();wlRenderPlan();wlRenderExercise();wlRenderCompare();
 </script>
 <nav class="bottom-nav" aria-label="ناوبری اصلی">
 <a href="#profile"><b>👤</b>مشخصات</a>
