@@ -1,0 +1,21 @@
+{
+  "name": "رژیم‌یار | دستیار تغذیه هوشمند",
+  "short_name": "رژیم‌یار",
+  "description": "ثبت خوراکی‌ها، محاسبه انرژی و پیگیری روند تغذیه",
+  "lang": "fa",
+  "dir": "rtl",
+  "start_url": "/",
+  "scope": "/",
+  "display": "standalone",
+  "orientation": "portrait",
+  "background_color": "#f3faf5",
+  "theme_color": "#13834d",
+  "icons": [
+    {
+      "src": "/icon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any"
+    }
+  ]
+}
