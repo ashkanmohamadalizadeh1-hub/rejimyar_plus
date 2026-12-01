@@ -19,10 +19,51 @@ input,select,button{width:100%;padding:11px;font-size:15px;border:1px solid #cbd
 .mealrow{display:grid;grid-template-columns:1fr 85px 65px;gap:7px;align-items:center;margin:8px 0}.mealrow button{padding:8px;background:#fff1ef;color:#a33;border:0}
 #mealList{margin-top:8px}.pill{display:inline-block;background:#eaf4ec;border-radius:20px;padding:3px 9px;font-size:12px;margin:2px}
 @media(max-width:420px){.row,.results{grid-template-columns:1fr 1fr}.mealrow{grid-template-columns:1fr 72px 56px}}
+
+/* Modern RejimYar visual refresh */
+:root{color-scheme:light;scroll-behavior:smooth;--green:#16784b;--green-dark:#105c3a;--mint:#eaf7ef;--ink:#1d3026;--muted:#718078}
+body{background:linear-gradient(180deg,#edf7f0 0,#f6f8f6 260px,#f6f8f6 100%);color:var(--ink);padding-bottom:86px}
+.app-header{background:linear-gradient(120deg,#105c3a,#208654 62%,#39a36b);padding:17px 16px 24px;text-align:right;box-shadow:0 8px 24px #135b3522}
+.header-inner{max-width:760px;margin:auto;display:flex;align-items:center;gap:11px}
+.brand-mark{width:46px;height:46px;border-radius:15px;background:#ffffff25;display:grid;place-items:center;font-size:25px;border:1px solid #ffffff30}
+.brand-copy{display:flex;flex-direction:column;line-height:1.45}
+.brand-copy strong{font-size:21px;color:#fff;letter-spacing:-.4px}
+.brand-copy span{font-size:11px;color:#e0f4e7}
+.today-chip{margin-right:auto;border:1px solid #ffffff50;background:#ffffff18;color:#fff;padding:6px 10px;border-radius:30px;font-size:10px}
+.wrap{max-width:760px;margin:-10px auto 0;padding:8px 12px}
+.card{margin:14px 0;padding:18px;border:1px solid #e8eee9;border-radius:20px;box-shadow:0 7px 22px #1c49300b}
+h3{font-size:16px;color:#176b43;display:flex;align-items:center;gap:8px}
+h3:before{content:"";width:4px;height:19px;border-radius:8px;background:#36a66b}
+label{font-weight:600;color:#40584a}
+input,select{border-color:#dce7df;border-radius:12px;min-height:44px;background:#fbfdfb}
+input:focus,select:focus{outline:2px solid #9bd5b2;border-color:#45a66c}
+.btn{background:linear-gradient(110deg,#16784b,#26945e);border-radius:13px;min-height:46px;box-shadow:0 5px 12px #16784b22}
+.results{gap:10px}
+.metric{background:linear-gradient(145deg,#f1f8f3,#eaf5ed);border:1px solid #e0eee4;border-radius:15px;padding:13px 9px}
+.metric b{color:#176b43;font-size:22px}
+.metric span{font-size:11px}
+.progress-panel{margin-top:13px;padding:15px;background:#f8fcf9;border:1px solid #e1eee5;border-radius:15px}
+.progress-heading,.progress-foot{display:flex;justify-content:space-between;align-items:center;gap:8px}
+.progress-heading strong{font-size:13px;color:#2d4d39}
+.progress-heading span,.progress-foot{font-size:11px;color:#748278}
+.progress-track{height:11px;background:#e4eee7;border-radius:20px;overflow:hidden;margin:12px 0 7px}
+.progress-fill{height:100%;width:0;background:linear-gradient(90deg,#35a66b,#16784b);border-radius:20px;transition:width .35s ease}
+.food-folder{border-color:#e4eee7;border-radius:14px}
+.food-folder>summary{padding:13px 14px}
+.food{padding:10px 0}
+.mealrow button{border-radius:9px}
+#mealList .food{background:#fbfdfb;border:1px solid #edf2ee;border-radius:12px;padding:9px 10px;margin:7px 0}
+.note{line-height:1.8}
+.bottom-nav{position:fixed;z-index:20;bottom:0;left:0;right:0;background:#ffffffed;backdrop-filter:blur(14px);border-top:1px solid #e5ece7;padding:8px max(12px,env(safe-area-inset-left)) calc(8px + env(safe-area-inset-bottom));display:grid;grid-template-columns:repeat(4,1fr);gap:5px}
+.bottom-nav a{color:#627268;text-decoration:none;text-align:center;font-size:10px;padding:5px 2px;border-radius:11px;display:flex;flex-direction:column;align-items:center;gap:2px}
+.bottom-nav a b{font-size:18px;font-weight:400;line-height:1.2}
+.bottom-nav a:active,.bottom-nav a:hover{background:#eaf6ee;color:#176b43}
+@media(min-width:650px){.wrap{padding:12px 18px}.card{padding:22px}.bottom-nav{max-width:560px;left:50%;right:auto;transform:translateX(-50%);width:calc(100% - 24px);border:1px solid #e5ece7;border-bottom:0;border-radius:18px 18px 0 0}}
+@media(max-width:420px){.today-chip{font-size:9px;padding:5px 8px}.card{padding:15px;border-radius:17px}.brand-copy strong{font-size:19px}}
 </style>
 </head>
 <body>
-<header>🥗 رژیم‌یار <div class="sub">نسخه دوم · محاسبه انرژی و ثبت وعده‌ها</div></header>
+<header class="app-header"><div class="header-inner"><div class="brand-mark">🥗</div><div class="brand-copy"><strong>رژیم‌یار</strong><span>همراه هوشمند تغذیه تو</span></div><span class="today-chip">امروز · برنامه من</span></div></header>
 <main class="wrap">
 <section class="card">
 <h3>۱) مشخصات و هدف</h3>
@@ -76,6 +117,11 @@ input,select,button{width:100%;padding:11px;font-size:15px;border:1px solid #cbd
 <div class="metric"><b id="eaten">۰</b><span>کالری ثبت‌شده امروز</span></div>
 <div class="metric"><b id="remaining">—</b><span>کالری باقی‌مانده از هدف</span></div>
 </div>
+<div class="progress-panel">
+ <div class="progress-heading"><strong>پیشرفت کالری امروز</strong><span id="progressLabel">هنوز شروع نکردی</span></div>
+ <div class="progress-track"><div id="calorieBar" class="progress-fill" style="width:0%"></div></div>
+ <div class="progress-foot"><span>مصرف‌شده</span><span>هدف روزانه</span></div>
+</div>
 <button class="btn" id="clearMeals" type="button">پاک‌کردن ثبت‌های امروز</button>
 <p class="note">سبد غذایی گسترش‌یافته است. مواد غذایی ساده با مقادیر مرجع تقریبی و غذاهای ترکیبی ایرانی با دستور رایج تخمین زده شده‌اند؛ این اعداد آزمایشگاهی یا قطعی نیستند. برای غذای خانگی، وزن مواد اولیه و روغن دقیق‌ترین روش است.</p><p class="note">منابع مرجع: USDA FoodData Central برای مواد غذایی پایه؛ غذاهای ترکیبی ایرانی برآورد دستورمحور هستند و باید با دستور واقعی تطبیق داده شوند.</p>
 </section>
@@ -124,9 +170,14 @@ function renderFoods(){
  }).join("")||'<p class="note">موردی پیدا نشد؛ املای دیگری امتحان کن.</p>';
 }
 function updateTotals(){
- const eaten=meals.reduce((s,m)=>s+m.kcal,0),target=+$("target").textContent.replace(/[^0-9]/g,"")||0;
+ const eaten=meals.reduce((s,m)=>s+m.kcal,0);
+ const raw=$("target").textContent;
+ const target=+(raw.replace(/[۰-۹]/g,d=>"۰۱۲۳۴۵۶۷۸۹".indexOf(d)).replace(/[^0-9.]/g,""))||0;
  $("eaten").textContent=Math.round(eaten).toLocaleString("fa-IR");
  $("remaining").textContent=target?Math.round(target-eaten).toLocaleString("fa-IR"):"—";
+ const pct=target?Math.min(100,Math.round(eaten/target*100)):0;
+ $("calorieBar").style.width=pct+"%";
+ $("progressLabel").textContent=target?(eaten>target?"از هدف روزانه عبور کردی":pct+"٪ از هدف"):"ابتدا برنامه روزانه را محاسبه کن";
  $("mealList").innerHTML=meals.map((m,i)=>'<div class="food">'+m.name+' · '+m.grams+' گرم · '+Math.round(m.kcal)+' کالری <button data-remove="'+i+'" style="width:auto;padding:4px 9px;margin-right:6px">حذف</button></div>').join("");
 }
 function updateWalk(){
@@ -142,5 +193,11 @@ $("mealList").addEventListener("click",e=>{const b=e.target.closest("[data-remov
 $("clearMeals").addEventListener("click",()=>{meals=[];updateTotals()});
 calc();renderFoods();updateWalk();
 </script>
+<nav class="bottom-nav" aria-label="ناوبری اصلی">
+<a href="#profile"><b>👤</b>مشخصات</a>
+<a href="#energy"><b>📊</b>برنامه من</a>
+<a href="#foods"><b>🍽️</b>ثبت غذا</a>
+<a href="#activity"><b>🚶</b>فعالیت</a>
+</nav>
 </body>
 </html>
