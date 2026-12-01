@@ -200,7 +200,7 @@ function calc(){
  const proteinRate=profile==="pro"?1.8:profile==="amateur"?1.6:(goal==="lose"?1.3:1.1);
  const protein=w*proteinRate;
  const trainingDay=$("todayTraining")&&$("todayTraining").value==="train"&&profile!=="general";
- const fatRate=trainingDay?.25:.28;
+ const fatRate=trainingDay ? 0.25 : 0.28;
  const fat=target*fatRate/9,carbs=Math.max(0,(target-protein*4-fat*9)/4);
  $("bmr").textContent=Math.round(bmr).toLocaleString("fa-IR");
  $("tdee").textContent=Math.round(tdee).toLocaleString("fa-IR");
@@ -345,13 +345,14 @@ function wlRenderDailyMenu(target){
  const d=new Date(),dayIndex=Math.floor((new Date(d.getFullYear(),d.getMonth(),d.getDate())-new Date(d.getFullYear(),0,0))/86400000);
  const profile=$("dietProfile")?$("dietProfile").value:"general";
  const profileLabel=profile==="pro"?"بدنساز حرفه‌ای · راهنمای عمومی":profile==="amateur"?"بدنساز آماتور":"فرد عادی";
+ const trainingDays=$("trainingDays")?Number($("trainingDays").value):0;
  const training=$("todayTraining")&&$("todayTraining").value==="train"&&profile!=="general";
  const rows=WL_MENU.map((meal,i)=>{
   const choice=(dayIndex+wlMenuOffset*(i+1)+i*2)%meal.items.length;
   const share=meal.share;
   return '<div class="food"><b>'+meal.title+'</b> · حدود '+faNum(Math.round(target*share),0)+' کیلوکالری<br>'+meal.items[choice]+'</div>';
  }).join("");
- el.innerHTML='<p class="note">گروه برنامه: <b>'+profileLabel+'</b> · '+(training?"امروز روز تمرین است":"امروز روز استراحت یا فعالیت عادی است")+' · سهم‌ها بر اساس هدف انرژی محاسبه شده‌اند.</p>'+rows+'<p class="note">برای بدنسازان، این منو فقط پیشنهاد عمومی است؛ مقدار پروتئین و انرژی نهایی باید با وضعیت سلامت و برنامه تمرین واقعی تطبیق داده شود.</p>';
+ el.innerHTML='<p class="note">گروه برنامه: <b>'+profileLabel+'</b> · تمرین هفتگی: '+faNum(trainingDays,0)+' روز · '+(training?"امروز روز تمرین است":"امروز روز استراحت یا فعالیت عادی است")+' · سهم‌ها بر اساس هدف انرژی محاسبه شده‌اند.</p>'+rows+'<p class="note">برای بدنسازان، این منو فقط پیشنهاد عمومی است؛ مقدار پروتئین و انرژی نهایی باید با وضعیت سلامت و برنامه تمرین واقعی تطبیق داده شود.</p>';
 }
 function wlRenderPlan(){
  const t=Number(($( "target").textContent||"").replace(/[۰-۹]/g,d=>"۰۱۲۳۴۵۶۷۸۹".indexOf(d)).replace(/[^0-9.]/g,""))||0;
