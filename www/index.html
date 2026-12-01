@@ -96,10 +96,13 @@ label{font-size:12px}input,select{background:#fbfefc;border:1px solid #dfebe2;bo
 @media(min-width:760px){.wrap{padding:22px 24px}.card{padding:26px}.results{grid-template-columns:repeat(4,minmax(0,1fr))}}
 @media(max-width:650px){.wrap{padding:12px}.welcome-hero{grid-template-columns:1fr;padding:24px 20px;min-height:0;border-radius:23px}.hero-art{min-height:145px;grid-row:1}.hero-bowl{width:112px;height:112px;font-size:60px;border-radius:34px}.orbit-one{width:170px;height:125px}.orbit-two{width:130px;height:170px}.hero-leaf{font-size:30px}.hero-copy h1{font-size:27px}.hero-copy p{font-size:12px}.hero-points{gap:9px}.quick-links{grid-template-columns:repeat(2,1fr);gap:8px}.quick-links a{min-height:52px;padding:8px 10px}.card{padding:18px;border-radius:19px}}
 @media(max-width:380px){.hero-actions a{width:100%}.quick-links a{font-size:11px}.brand-copy strong{font-size:20px}}
+/* Live local date and time in header */
+.live-clock{display:flex;flex-direction:column;align-items:center;gap:1px;min-width:132px;padding:6px 12px;line-height:1.45;font-variant-numeric:tabular-nums}.clock-date{font-size:10px;font-weight:600;white-space:nowrap}.clock-time{font-size:17px;letter-spacing:.5px;color:#087442;direction:ltr}.app-header .today-chip{margin-right:auto}
+@media(max-width:420px){.live-clock{min-width:110px;padding:5px 8px}.clock-date{font-size:9px}.clock-time{font-size:15px}.header-inner{gap:8px}}
 </style>
 </head>
 <body>
-<header class="app-header"><div class="header-inner"><div class="brand-mark">🥗</div><div class="brand-copy"><strong>رژیم‌یار</strong><span>همراه هوشمند تغذیه تو</span></div><span class="today-chip">امروز · برنامه من</span></div></header>
+<header class="app-header"><div class="header-inner"><div class="brand-mark">🥗</div><div class="brand-copy"><strong>رژیم‌یار</strong><span>همراه هوشمند تغذیه تو</span></div><span class="today-chip live-clock" id="liveDateTime" aria-live="off"><span class="clock-date">در حال دریافت تاریخ…</span><strong class="clock-time">--:--:--</strong></span></div></header>
 <main class="wrap">
 <section class="welcome-hero" aria-label="خوش‌آمدگویی رژیم‌یار">
  <div class="hero-copy"><span class="hero-eyebrow">🌿 همراه هوشمند سبک زندگی سالم</span><h1>قدم‌به‌قدم، به سمت <em>حال بهتر</em></h1><p>برنامه غذایی روزانه، ثبت خوراکی‌ها و روند پیشرفتت؛ همه در یک فضای ساده و منظم.</p><div class="hero-actions"><a class="hero-primary" href="#weightloss">مشاهده برنامه امروز <span>←</span></a><a class="hero-secondary" href="#profile">تنظیم مشخصات</a></div><div class="hero-points"><span>✓ برنامه متناسب با مشخصات</span><span>✓ ثبت و مقایسه روند</span></div></div>
@@ -479,6 +482,15 @@ $("askAI").addEventListener("click",helperReply);
 $("analyzeAI").addEventListener("click",()=>{$("aiQuestion").value="تحلیل وضعیت";helperReply()});
 $("weightGoal").value=localStorage.getItem(STORE.goal)||"";
 $("historyPeriod").addEventListener("change",renderHistory);
+function updateLiveDateTime(){
+ const el=document.getElementById("liveDateTime");if(!el)return;
+ const now=new Date();
+ const dateText=new Intl.DateTimeFormat("fa-IR",{weekday:"long",year:"numeric",month:"long",day:"numeric"}).format(now);
+ const timeText=new Intl.DateTimeFormat("fa-IR",{hour:"2-digit",minute:"2-digit",second:"2-digit",hour12:false}).format(now);
+ el.innerHTML='<span class="clock-date">'+dateText+'</span><strong class="clock-time">'+timeText+'</strong>';
+}
+updateLiveDateTime();
+setInterval(updateLiveDateTime,1000);
 wlRenderPlan();wlRenderExercise();wlRenderCompare();
 calc();renderFoods();updateWalk();drawProgress();updateTotals();updateEstimate();renderHistory();wlRenderPlan();wlRenderExercise();wlRenderCompare();
 </script>
