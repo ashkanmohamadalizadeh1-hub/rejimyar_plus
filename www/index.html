@@ -93,7 +93,7 @@ input:focus,select:focus{outline:2px solid #9bd5b2;border-color:#45a66c}
 <div class="results">
 <div class="metric"><b id="bmr">—</b><span>سوخت‌وساز پایه (BMR)</span><details class="metric-help"><summary>این عدد چیست؟</summary><p>انرژی تقریبی موردنیاز بدن در حالت استراحت برای کارکردهای حیاتی مثل تنفس و گردش خون است؛ کالری کل موردنیاز روزانه نیست.</p></details></div>
 <div class="metric"><b id="tdee">—</b><span>مصرف روزانه با فعالیت (TDEE)</span><details class="metric-help"><summary>این عدد چیست؟</summary><p>برآورد انرژی مصرفی کل روز است؛ BMR در ضریب فعالیت ضرب می‌شود. خطای انتخاب سطح فعالیت مستقیماً روی این عدد اثر می‌گذارد.</p></details></div>
-<div class="metric"><b id="target">—</b><span>هدف کالری روزانه</span><details class="metric-help"><summary>این عدد چیست؟</summary><p>هدف پیشنهادی محاسبه‌شده از TDEE و هدف انتخابی است. این مقدار نسخه پزشکی نیست و در صورت بیماری، دارو، بارداری یا سابقه اختلال خوردن باید با متخصص تنظیم شود.</p></details></div>
+<div class="metric"><b id="target">—</b><span>کالری پیشنهادی برای ایجاد کسری ملایم</span><details class="metric-help"><summary>این عدد چیست؟</summary><p>این عدد فقط یک مرجع پیشنهادی برای ایجاد کسری انرژی ملایم است، نه سقف اجباری یا خط قرمز مصرف. معیار اصلی، اختلاف انرژی موردنیاز بدن با کالری واقعی غذاهای ثبت‌شده است. این برآورد نسخه پزشکی نیست.</p></details></div>
 <div class="metric"><b id="bmi">—</b><span>شاخص توده بدنی (BMI)</span><details class="metric-help"><summary>این شاخص چیست؟</summary><p>از تقسیم وزن بر مجذور قد به متر به دست می‌آید. ابزار غربالگری کلی است و به‌تنهایی چربی بدن یا وضعیت سلامت را مشخص نمی‌کند.</p></details></div>
 </div>
 <p id="bmiStatus" class="note" role="status">برای مشاهده تفسیر شاخص توده بدنی، مشخصات را محاسبه کن.</p>
@@ -118,12 +118,12 @@ input:focus,select:focus{outline:2px solid #9bd5b2;border-color:#45a66c}
 <div class="results" style="margin-top:10px"><div class="metric"><b id="mealProtein">۰</b><span>پروتئین ثبت‌شده (گرم)</span></div><div class="metric"><b id="mealCarbs">۰</b><span>کربوهیدرات ثبت‌شده (گرم)</span></div><div class="metric"><b id="mealFat">۰</b><span>چربی ثبت‌شده (گرم)</span></div></div>
 <div class="results" style="margin-top:12px">
 <div class="metric"><b id="eaten">۰</b><span>کالری ثبت‌شده امروز</span></div>
-<div class="metric"><b id="remaining">—</b><span>کالری باقی‌مانده از هدف</span></div>
+<div class="metric"><b id="remaining">—</b><span>کسری یا مازاد انرژی امروز</span></div>
 </div>
 <div class="progress-panel">
- <div class="progress-heading"><strong>پیشرفت کالری امروز</strong><span id="progressLabel">هنوز شروع نکردی</span></div>
+ <div class="progress-heading"><strong>کسری انرژی امروز</strong><span id="progressLabel">هنوز غذایی ثبت نکردی</span></div>
  <div class="progress-track"><div id="calorieBar" class="progress-fill" style="width:0%"></div></div>
- <div class="progress-foot"><span>مصرف‌شده</span><span>هدف روزانه</span></div>
+ <div class="progress-foot"><span>کسری واقعی امروز</span><span>کسری پیشنهادی برنامه</span></div>
 </div>
 <button class="btn" id="clearMeals" type="button">پاک‌کردن ثبت‌های امروز</button>
 <p class="note">سبد غذایی گسترش‌یافته است. مواد غذایی ساده با مقادیر مرجع تقریبی و غذاهای ترکیبی ایرانی با دستور رایج تخمین زده شده‌اند؛ این اعداد آزمایشگاهی یا قطعی نیستند. برای غذای خانگی، وزن مواد اولیه و روغن دقیق‌ترین روش است.</p><p class="note">منابع مرجع: USDA FoodData Central برای مواد غذایی پایه؛ غذاهای ترکیبی ایرانی برآورد دستورمحور هستند و باید با دستور واقعی تطبیق داده شوند.</p>
@@ -181,13 +181,13 @@ function updateTotals(){
  const eaten=meals.reduce((s,m)=>s+m.kcal,0);
  const protein=meals.reduce((s,m)=>s+(m.protein||0),0),carbs=meals.reduce((s,m)=>s+(m.carbs||0),0),fat=meals.reduce((s,m)=>s+(m.fat||0),0);
  $("mealProtein").textContent=faNum(protein);$("mealCarbs").textContent=faNum(carbs);$("mealFat").textContent=faNum(fat);
- const raw=$("target").textContent;
- const target=+(raw.replace(/[۰-۹]/g,d=>"۰۱۲۳۴۵۶۷۸۹".indexOf(d)).replace(/[^0-9.]/g,""))||0;
+ const readFa=id=>Number((($(id).textContent)||"").replace(/[۰-۹]/g,d=>"۰۱۲۳۴۵۶۷۸۹".indexOf(d)).replace(/[^0-9.]/g,""))||0;
+ const tdee=readFa("tdee"),planned=readFa("target"),actualDeficit=tdee-eaten,plannedDeficit=tdee-planned;
  $("eaten").textContent=Math.round(eaten).toLocaleString("fa-IR");
- $("remaining").textContent=target?Math.round(target-eaten).toLocaleString("fa-IR"):"—";
- const pct=target?Math.min(100,Math.round(eaten/target*100)):0;
+ $("remaining").textContent=tdee?((actualDeficit>=0?"کسری ":"مازاد ")+Math.round(Math.abs(actualDeficit)).toLocaleString("fa-IR")):"—";
+ const pct=plannedDeficit>0?Math.max(0,Math.min(100,Math.round(actualDeficit/plannedDeficit*100))):0;
  $("calorieBar").style.width=pct+"%";
- $("progressLabel").textContent=target?(eaten>target?"از هدف روزانه عبور کردی":pct+"٪ از هدف"):"ابتدا برنامه روزانه را محاسبه کن";
+ $("progressLabel").textContent=!tdee?"ابتدا مشخصات را محاسبه کن":plannedDeficit<=0?"برای کاهش وزن، هدف کاهش وزن را انتخاب کن":actualDeficit<0?"امروز مازاد انرژی ثبت شده":Math.round(actualDeficit).toLocaleString("fa-IR")+" کالری کسری · "+pct+"٪ از کسری پیشنهادی";
  $("mealList").innerHTML=meals.length?meals.map((m,i)=>'<div class="food"><b>'+m.mealType+'</b> · '+m.name+' · '+m.grams+' گرم · '+Math.round(m.kcal)+' کالری <button data-remove="'+i+'" style="width:auto;padding:4px 9px;margin-right:6px">حذف</button></div>').join(""):'<p class="note">هنوز غذایی ثبت نکرده‌ای. از فهرست بالا یک خوراکی انتخاب کن.</p>';
  persistMeals();saveCalorieDay();
 }
