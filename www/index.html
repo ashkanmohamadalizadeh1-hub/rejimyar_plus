@@ -266,6 +266,22 @@ function calc(){
  $("healthy").textContent=healthy.toFixed(1).replace(".", "٫");
  updateTotals();wlRenderPlan();wlRenderCompare();
 }
+const FOOD_REF_ALIASES={
+ "برنج پخته":"rice_white_long_grain_cooked",
+ "سینه مرغ پخته":"chicken_breast_roasted_cooked",
+ "تخم‌مرغ کامل":"egg_whole_raw",
+ "موز":"banana_raw",
+ "سیب":"apple_raw_with_skin",
+ "عدس پخته":"lentils_cooked_boiled",
+ "بادام":"almonds_raw",
+ "سیب‌زمینی آبپز":"potato_boiled",
+ "گوجه‌فرنگی":"tomato_raw"
+};
+let FOOD_REFERENCE_BY_ID={};
+fetch("/data/food-reference-v1.json").then(r=>{if(!r.ok)throw new Error("food reference unavailable");return r.json()}).then(data=>{
+ FOOD_REFERENCE_BY_ID=Object.fromEntries((data.foods||[]).map(x=>[x.id,x]));
+ renderFoods();
+}).catch(()=>{});
 function renderFoods(){
  const q=$("q").value.trim().toLocaleLowerCase("fa"),g=Math.max(1,+$("g").value||100);
  const found=F.map((f,i)=>({f,i})).filter(x=>!q||x.f[0].toLocaleLowerCase("fa").includes(q)||x.f[5].includes(q)||x.f[6].includes(q));
@@ -273,7 +289,15 @@ function renderFoods(){
  $("list").innerHTML=groups.map(cat=>{
   const items=found.filter(x=>x.f[5]===cat);
   if(!items.length)return "";
-  return '<details class="food-folder" '+(q?'open':'')+'><summary>'+cat+'<span class="folder-count">'+items.length+' مورد</span></summary><div class="folder-items">'+items.map(({f,i})=>'<div class="food"><b>'+f[0]+'</b><div class="nums">'+Math.round(f[1]*g/100)+' کالری برای '+g+' گرم · کربوهیدرات '+(f[2]*g/100).toFixed(1)+' گرم · پروتئین '+(f[3]*g/100).toFixed(1)+' گرم · چربی '+(f[4]*g/100).toFixed(1)+' گرم</div><details><summary>توضیحات و دقت داده</summary><p class="note">'+f[6]+'</p><p class="note">مقادیر در هر ۱۰۰ گرم بخش خوراکی/غذای آماده‌اند. برای غذاهای ترکیبی، دستور و میزان روغن می‌تواند نتیجه را محسوس تغییر دهد.</p></details><button type="button" data-food="'+i+'" style="margin-top:5px;padding:6px;background:#eaf4ec;border:0;color:#176b3a">افزودن به وعده‌های امروز</button></div>').join("")+'</div></details>';
+  return '<details class="food-folder" '+(q?'open':'')+'><summary>'+cat+'<span class="folder-count">'+items.length+' مورد</span></summary><div class="folder-items">'+items.map(({f,i})=>{
+   const refId=FOOD_REF_ALIASES[f[0]],ref=refId?FOOD_REFERENCE_BY_ID[refId]:null;
+   const sourceNote=ref
+    ? '<p class="note">منبع مرجع: '+ref.source_dataset+' · مقدار به ازای ۱۰۰ گرم · <a href="'+ref.source_search_url+'" target="_blank" rel="noopener">مشاهده رکورد در USDA</a></p>'
+    : (f[5]==="غذای ایرانی"||f[5]==="غذای ترکیبی")
+      ? '<p class="note">وضعیت داده: تخمینی و وابسته به دستور پخت؛ مقدار واقعی با وزن مواد اولیه، روغن و وزن نهایی غذا محاسبه می‌شود.</p>'
+      : '<p class="note">وضعیت داده: منبع دقیق این مورد هنوز در کاتالوگ مستند FloGym تأیید نشده است؛ مقدار فعلی را مرجع قطعی تلقی نکن.</p>';
+   return '<div class="food"><b>'+f[0]+'</b><div class="nums">'+Math.round(f[1]*g/100)+' کیلوکالری برای '+g+' گرم · کربوهیدرات '+(f[2]*g/100).toFixed(1)+' گرم · پروتئین '+(f[3]*g/100).toFixed(1)+' گرم · چربی '+(f[4]*g/100).toFixed(1)+' گرم</div><details><summary>توضیحات و منبع داده</summary><p class="note">'+f[6]+'</p>'+sourceNote+'<p class="note">مقادیر در هر ۱۰۰ گرم بخش خوراکی/غذای آماده‌اند. حالت خام و پخته یا روغن افزوده باید با مورد انتخاب‌شده تطبیق داشته باشد.</p></details><button type="button" data-food="'+i+'" style="margin-top:5px;padding:6px;background:#eaf4ec;border:0;color:#176b3a">افزودن به وعده‌های امروز</button></div>';
+  }).join("")+'</div></details>';
  }).join("")||'<p class="note">موردی پیدا نشد؛ املای دیگری امتحان کن.</p>';
 }
 function updateTotals(){
