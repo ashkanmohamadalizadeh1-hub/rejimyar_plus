@@ -462,7 +462,7 @@ function saveWeight(){
 function saveCalorieDay(){
  const date=todayKey(),kcal=Math.round(meals.reduce((sum,m)=>sum+m.kcal,0)),i=calorieRecords.findIndex(x=>x.date===date);
  if(i>=0)calorieRecords[i].kcal=kcal;else calorieRecords.push({date,kcal});
- calorieRecords.sort((a,b)=>a.date.localeCompare(b.date));calorieRecords=calorieRecords.slice(-30);
+ calorieRecords.sort((a,b)=>a.date.localeCompare(b.date));calorieRecords=calorieRecords.slice(-365);
  writeStore(STORE.calories,calorieRecords);drawProgress();renderHistory();renderNutritionCalendar();wlRenderCompare();
 }
 function dateObj(s){const p=s.split("-").map(Number);return new Date(p[0],p[1]-1,p[2])}
