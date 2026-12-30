@@ -296,27 +296,7 @@ input:focus,select:focus{outline:3px solid #b9eff0;border-color:#23b9c1}
 </div>
 <p class="note">محاسبات برآوردی‌اند و بر اساس فرمول Mifflin–St Jeor انجام می‌شوند. نیاز واقعی با ترکیب بدن، شرایط پزشکی و میزان فعالیت تفاوت دارد.</p>
 </section>
-<section class="card" id="weightTracker"><h3>۳) پیگیری وزن و هدف</h3><p class="note">وزن را ترجیحاً صبح و در شرایط مشابه ثبت کن تا روند واقعی بهتر دیده شود.</p><div class="row"><div><label for="weightNow">وزن امروز (کیلوگرم)</label><input id="weightNow" type="number" min="25" max="300" step=".1" placeholder="مثلاً ۷۲"></div><div><label for="weightGoal">وزن هدف (کیلوگرم)</label><input id="weightGoal" type="number" min="25" max="300" step=".1" placeholder="مثلاً ۶۸"></div></div><button class="btn" id="saveWeight" type="button">ثبت وزن امروز</button><p id="weightStatus" class="note" role="status">هنوز وزنی ثبت نشده است.</p><div class="results"><div class="metric"><b id="weightLatest">—</b><span>آخرین وزن ثبت‌شده</span></div><div class="metric"><b id="weightGap">—</b><span>فاصله تا وزن هدف</span></div></div><div class="progress-panel"><div class="progress-heading"><strong>زمان تخمینی رسیدن به هدف کاهش وزن</strong><span>برآورد تقریبی</span></div><div class="results"><div class="metric"><b id="estimateDays">—</b><span>روز تخمینی</span></div><div class="metric"><b id="estimateWeeks">—</b><span>هفته تخمینی</span></div></div><p id="estimateNote" class="note">وزن فعلی و هدف را وارد کن و برنامه کالری را محاسبه کن.</p></div></section><section class="nutrition-calendar" id="nutritionCalendar" aria-labelledby="nutritionCalendarTitle">
-<div class="nutrition-calendar-head"><h3 id="nutritionCalendarTitle">تقویم تغذیه</h3><div class="calendar-nav"><button type="button" id="calendarPrev" aria-label="ماه قبل">‹</button><button type="button" id="calendarNext" aria-label="ماه بعد">›</button></div></div>
-<div id="calendarMonthLabel" class="calendar-month-label">ماه جاری</div><div class="calendar-grid" id="calendarGrid" role="grid" aria-label="تقویم ثبت کالری"></div>
-<div class="calendar-legend"><span><i class="calendar-dot"></i>روز دارای ثبت کالری</span><span>روز بدون ثبت، خالی نمایش داده می‌شود.</span></div><p id="calendarSummary" class="calendar-summary">خلاصه ثبت‌های این ماه</p>
-</section>
-<section class="weekly-insights" id="weeklyInsights" aria-labelledby="weeklyInsightsTitle">
-<h3 id="weeklyInsightsTitle">گزارش هوشمند هفتگی</h3><p class="weekly-subtitle">خلاصه ثبت‌های این هفته؛ داده ثبت‌نشده به‌عنوان صفر محاسبه نمی‌شود.</p>
-<div class="weekly-kpis" id="weeklyKpis"><div class="weekly-kpi"><b>—</b><span>در انتظار داده</span></div></div>
-<div class="weekly-days" id="weeklyDays"></div><p class="weekly-notes" id="weeklyNotes">با ثبت غذا و وزن، گزارش هفتگی اینجا به‌روز می‌شود.</p>
-</section>
-<section class="card" id="charts"><h3>۴) نمودار پیشرفت</h3><strong class="chart-title">روند تغییر وزن</strong><div id="weightChart" class="chart-area"><p class="note">برای نمایش نمودار، حداقل دو بار وزن ثبت کن.</p></div><strong class="chart-title">کالری مصرفی روزهای اخیر</strong><div id="calorieChart" class="calorie-chart"><p class="note">با ثبت خوراکی‌ها، روند کالری روزانه اینجا نمایش داده می‌شود.</p></div><p class="note">اطلاعات نمودار روی همین مرورگر و دستگاه ذخیره می‌شود؛ با پاک‌کردن داده‌های مرورگر ممکن است از بین برود.</p></section><section class="card" id="history"><h3>۵) حافظه و مقایسه سوابق</h3><p class="note">گزارش وزن و کالری را برای امروز، این هفته یا این ماه ببین و با بازه قبلی مقایسه کن.</p><label for="historyPeriod">بازه گزارش</label><select id="historyPeriod"><option value="day">امروز با دیروز</option><option value="week" selected>این هفته با هفته قبل</option><option value="month">این ماه با ماه قبل</option></select><div id="historyReport" class="progress-panel"><p class="note">با ثبت وزن و خوراکی‌ها، گزارش اینجا ساخته می‌شود.</p></div><p class="note">سوابق روی همین مرورگر و دستگاه ذخیره می‌شوند. برای نگهداری بلندمدت، داده‌های مرورگر را پاک نکن.</p></section><section class="card" id="dataBackup">
-<h3>پشتیبان‌گیری و انتقال اطلاعات</h3>
-<p class="note">از سوابق وزن، کالری، فعالیت، هدف وزن و وعده‌های ثبت‌شده نسخه JSON بگیر و روی گوشی دیگر بازیابی کن. فایل پشتیبان را در فضای امن خودت نگه دار؛ این فایل ممکن است اطلاعات شخصی داشته باشد.</p>
-<div class="row">
-<button class="btn" id="exportBackup" type="button">⬇ دریافت فایل پشتیبان</button>
-<button class="btn ai-secondary" id="chooseBackup" type="button">⬆ انتخاب فایل برای بازیابی</button>
-</div>
-<input id="backupFile" type="file" accept=".json,application/json" hidden>
-<p id="backupStatus" class="note" role="status" aria-live="polite">بازیابی به‌صورت ادغام انجام می‌شود؛ داده‌های فعلی پاک یا بی‌صدا جایگزین نمی‌شوند.</p>
-</section>
-<section class="card" id="weightloss">
+<section class="card" id="weightTracker"><h3>۳) پیگیری وزن و هدف</h3><p class="note">وزن را ترجیحاً صبح و در شرایط مشابه ثبت کن تا روند واقعی بهتر دیده شود.</p><div class="row"><div><label for="weightNow">وزن امروز (کیلوگرم)</label><input id="weightNow" type="number" min="25" max="300" step=".1" placeholder="مثلاً ۷۲"></div><div><label for="weightGoal">وزن هدف (کیلوگرم)</label><input id="weightGoal" type="number" min="25" max="300" step=".1" placeholder="مثلاً ۶۸"></div></div><button class="btn" id="saveWeight" type="button">ثبت وزن امروز</button><p id="weightStatus" class="note" role="status">هنوز وزنی ثبت نشده است.</p><div class="results"><div class="metric"><b id="weightLatest">—</b><span>آخرین وزن ثبت‌شده</span></div><div class="metric"><b id="weightGap">—</b><span>فاصله تا وزن هدف</span></div></div><div class="progress-panel"><div class="progress-heading"><strong>زمان تخمینی رسیدن به هدف کاهش وزن</strong><span>برآورد تقریبی</span></div><div class="results"><div class="metric"><b id="estimateDays">—</b><span>روز تخمینی</span></div><div class="metric"><b id="estimateWeeks">—</b><span>هفته تخمینی</span></div></div><p id="estimateNote" class="note">وزن فعلی و هدف را وارد کن و برنامه کالری را محاسبه کن.</p></div></section><section class="card" id="weightloss">
 <h3>۶) برنامه کاهش وزن اصولی و مقایسه روزانه</h3>
 <p class="note">این برنامه با وزن، قد، سن، جنسیت و فعالیتی که در مشخصات وارد کرده‌ای تنظیم می‌شود. هدف، کسری انرژی ملایم و قابل‌تداوم است؛ نه گرسنگی یا کاهش وزن سریع.</p>
 <div class="results">
@@ -377,6 +357,26 @@ input:focus,select:focus{outline:3px solid #b9eff0;border-color:#23b9c1}
 <label for="sp">سرعت</label>
 <select id="sp"><option value="3">۳ کیلومتر بر ساعت</option><option value="4">۴ کیلومتر بر ساعت</option><option value="5" selected>۵ کیلومتر بر ساعت</option><option value="6">۶ کیلومتر بر ساعت</option><option value="8">۸ کیلومتر بر ساعت (دویدن)</option></select>
 <div id="walkInfo" class="nums"></div>
+</section>
+<section class="nutrition-calendar" id="nutritionCalendar" aria-labelledby="nutritionCalendarTitle">
+<div class="nutrition-calendar-head"><h3 id="nutritionCalendarTitle">تقویم تغذیه</h3><div class="calendar-nav"><button type="button" id="calendarPrev" aria-label="ماه قبل">‹</button><button type="button" id="calendarNext" aria-label="ماه بعد">›</button></div></div>
+<div id="calendarMonthLabel" class="calendar-month-label">ماه جاری</div><div class="calendar-grid" id="calendarGrid" role="grid" aria-label="تقویم ثبت کالری"></div>
+<div class="calendar-legend"><span><i class="calendar-dot"></i>روز دارای ثبت کالری</span><span>روز بدون ثبت، خالی نمایش داده می‌شود.</span></div><p id="calendarSummary" class="calendar-summary">خلاصه ثبت‌های این ماه</p>
+</section>
+<section class="weekly-insights" id="weeklyInsights" aria-labelledby="weeklyInsightsTitle">
+<h3 id="weeklyInsightsTitle">گزارش هوشمند هفتگی</h3><p class="weekly-subtitle">خلاصه ثبت‌های این هفته؛ داده ثبت‌نشده به‌عنوان صفر محاسبه نمی‌شود.</p>
+<div class="weekly-kpis" id="weeklyKpis"><div class="weekly-kpi"><b>—</b><span>در انتظار داده</span></div></div>
+<div class="weekly-days" id="weeklyDays"></div><p class="weekly-notes" id="weeklyNotes">با ثبت غذا و وزن، گزارش هفتگی اینجا به‌روز می‌شود.</p>
+</section>
+<section class="card" id="charts"><h3>۴) نمودار پیشرفت</h3><strong class="chart-title">روند تغییر وزن</strong><div id="weightChart" class="chart-area"><p class="note">برای نمایش نمودار، حداقل دو بار وزن ثبت کن.</p></div><strong class="chart-title">کالری مصرفی روزهای اخیر</strong><div id="calorieChart" class="calorie-chart"><p class="note">با ثبت خوراکی‌ها، روند کالری روزانه اینجا نمایش داده می‌شود.</p></div><p class="note">اطلاعات نمودار روی همین مرورگر و دستگاه ذخیره می‌شود؛ با پاک‌کردن داده‌های مرورگر ممکن است از بین برود.</p></section><section class="card" id="history"><h3>۵) حافظه و مقایسه سوابق</h3><p class="note">گزارش وزن و کالری را برای امروز، این هفته یا این ماه ببین و با بازه قبلی مقایسه کن.</p><label for="historyPeriod">بازه گزارش</label><select id="historyPeriod"><option value="day">امروز با دیروز</option><option value="week" selected>این هفته با هفته قبل</option><option value="month">این ماه با ماه قبل</option></select><div id="historyReport" class="progress-panel"><p class="note">با ثبت وزن و خوراکی‌ها، گزارش اینجا ساخته می‌شود.</p></div><p class="note">سوابق روی همین مرورگر و دستگاه ذخیره می‌شوند. برای نگهداری بلندمدت، داده‌های مرورگر را پاک نکن.</p></section><section class="card" id="dataBackup">
+<h3>پشتیبان‌گیری و انتقال اطلاعات</h3>
+<p class="note">از سوابق وزن، کالری، فعالیت، هدف وزن و وعده‌های ثبت‌شده نسخه JSON بگیر و روی گوشی دیگر بازیابی کن. فایل پشتیبان را در فضای امن خودت نگه دار؛ این فایل ممکن است اطلاعات شخصی داشته باشد.</p>
+<div class="row">
+<button class="btn" id="exportBackup" type="button">⬇ دریافت فایل پشتیبان</button>
+<button class="btn ai-secondary" id="chooseBackup" type="button">⬆ انتخاب فایل برای بازیابی</button>
+</div>
+<input id="backupFile" type="file" accept=".json,application/json" hidden>
+<p id="backupStatus" class="note" role="status" aria-live="polite">بازیابی به‌صورت ادغام انجام می‌شود؛ داده‌های فعلی پاک یا بی‌صدا جایگزین نمی‌شوند.</p>
 </section>
 <section class="card ai-card" id="aiHelper"><div class="ai-heading"><span class="ai-icon">✦</span><div><h3>کمک‌یار هوشمند رژیم‌یار</h3><p class="note">تحلیل اولیه بر اساس اطلاعاتی که در همین برنامه ثبت می‌کنی</p></div></div><div id="aiReply" class="ai-reply">سلام! می‌تونم روند وزنت و کالری ثبت‌شده رو بررسی کنم و راهنمایی عمومی بدم. یک سؤال بپرس یا دکمه تحلیل وضعیت رو بزن.</div><label for="aiQuestion">سؤالت رو بنویس</label><input id="aiQuestion" type="text" placeholder="مثلاً برای کاهش وزن چه کار کنم؟"><button class="btn" id="askAI" type="button">پرسیدن از کمک‌یار</button><button class="ai-secondary" id="analyzeAI" type="button">✦ تحلیل وضعیت امروز من</button><p class="note">این نسخه از راهنمایی‌های قاعده‌محور داخل برنامه استفاده می‌کند و هنوز به مدل هوش مصنوعی آنلاین متصل نیست؛ برای پاسخ مولد واقعی باید بعداً API امن متصل شود. راهنمایی‌ها جایگزین نظر متخصص تغذیه نیستند.</p></section></main>
 <script>
