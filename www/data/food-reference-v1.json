@@ -149,10 +149,10 @@
       "fat_g": 0.17,
       "source_dataset": "USDA SR Legacy",
       "source_record_id": "USDA NDB 01124",
-      "source_url": "https://www.ars.usda.gov/ARSUserFiles/80400525/Data/SR/SR28/reports/sr28fg01.pdf#page=375",
       "confidence": "reference",
       "notes_fa": "مبنای هر ۱۰۰ گرم بخش خوراکی؛ یک سفیده تخم‌مرغ بزرگ حدود ۳۳ گرم و ۱۷ کیلوکالری است.",
-      "common_portion": "۱ سفیده بزرگ ≈ ۳۳ گرم"
+      "common_portion": "۱ سفیده بزرگ ≈ ۳۳ گرم",
+      "source_search_url": "https://www.ars.usda.gov/ARSUserFiles/80400525/Data/SR/SR28/reports/sr28fg01.pdf#page=375"
     },
     {
       "id": "egg_yolk_raw",
@@ -165,10 +165,10 @@
       "fat_g": 26.54,
       "source_dataset": "USDA SR Legacy",
       "source_record_id": "USDA NDB 01125",
-      "source_url": "https://www.ars.usda.gov/ARSUserFiles/80400525/Data/SR/SR28/reports/sr28fg01.pdf#page=414",
       "confidence": "reference",
       "notes_fa": "مبنای هر ۱۰۰ گرم بخش خوراکی؛ یک زرده بزرگ حدود ۱۷ گرم و ۵۵ کیلوکالری است.",
-      "common_portion": "۱ زرده بزرگ ≈ ۱۷ گرم"
+      "common_portion": "۱ زرده بزرگ ≈ ۱۷ گرم",
+      "source_search_url": "https://www.ars.usda.gov/ARSUserFiles/80400525/Data/SR/SR28/reports/sr28fg01.pdf#page=414"
     },
     {
       "id": "yogurt_plain_whole_milk",
@@ -181,10 +181,10 @@
       "fat_g": 3.25,
       "source_dataset": "USDA SR Legacy",
       "source_record_id": "USDA NDB 01116",
-      "source_url": "https://www.ars.usda.gov/ARSUserFiles/80400525/Data/SR/SR28/reports/sr28fg01.pdf#page=758",
       "confidence": "reference",
       "notes_fa": "یک پیاله استاندارد در این برنامه به‌صورت پیش‌فرض ۲۰۰ گرم در نظر گرفته می‌شود؛ مقدار برند ایرانی ممکن است متفاوت باشد.",
-      "common_portion": "۱ پیاله نمونه ۲۰۰ گرم ≈ ۱۲۲ کیلوکالری"
+      "common_portion": "۱ پیاله نمونه ۲۰۰ گرم ≈ ۱۲۲ کیلوکالری",
+      "source_search_url": "https://www.ars.usda.gov/ARSUserFiles/80400525/Data/SR/SR28/reports/sr28fg01.pdf#page=758"
     },
     {
       "id": "yogurt_plain_low_fat",
@@ -197,10 +197,10 @@
       "fat_g": 1.55,
       "source_dataset": "USDA SR Legacy",
       "source_record_id": "USDA NDB 01117",
-      "source_url": "https://www.ars.usda.gov/ARSUserFiles/80400525/Data/SR/SR28/reports/sr28fg01.pdf#page=752",
       "confidence": "reference",
       "notes_fa": "یک پیاله استاندارد در این برنامه به‌صورت پیش‌فرض ۲۰۰ گرم در نظر گرفته می‌شود؛ ماست‌های محلی و برندها متفاوت‌اند.",
-      "common_portion": "۱ پیاله نمونه ۲۰۰ گرم ≈ ۱۲۶ کیلوکالری"
+      "common_portion": "۱ پیاله نمونه ۲۰۰ گرم ≈ ۱۲۶ کیلوکالری",
+      "source_search_url": "https://www.ars.usda.gov/ARSUserFiles/80400525/Data/SR/SR28/reports/sr28fg01.pdf#page=752"
     }
   ]
 }
