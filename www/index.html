@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<meta name="theme-color" content="#13834d">
+<meta name="theme-color" content="#082f46">
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="default">
@@ -218,6 +218,28 @@ input:focus,select:focus{outline:3px solid #b9eff0;border-color:#23b9c1}
 .ai-card{background:radial-gradient(circle at 100% 0,#d9f6f4 0,transparent 48%),linear-gradient(145deg,#fff,#effafb);border-color:#cde9ec}
 .ai-icon{background:linear-gradient(145deg,#d5f6f3,#edfafa);border-color:#c3e9e9;color:#087b8c}
 @media(max-width:650px){.bottom-nav{grid-template-columns:repeat(6,minmax(0,1fr));gap:2px}.bottom-nav a{font-size:9px}}
+
+
+/* FloGym mobile usability and navigation hardening */
+html{scroll-padding-top:18px;scroll-padding-bottom:116px}
+body{padding-bottom:calc(104px + env(safe-area-inset-bottom))}
+.card[id],.dashboard-overview[id],.nutrition-calendar[id],.weekly-insights[id]{scroll-margin-top:16px;scroll-margin-bottom:116px}
+.bottom-nav{min-height:72px;padding:8px 10px calc(8px + env(safe-area-inset-bottom));gap:4px}
+.bottom-nav a{min-width:0;min-height:48px;justify-content:center;line-height:1.35;touch-action:manipulation}
+.bottom-nav a:focus-visible,.quick-links a:focus-visible,.hero-actions a:focus-visible{outline:3px solid #35d4d0;outline-offset:2px}
+button,input,select{touch-action:manipulation}
+@media(max-width:650px){
+ input,select{font-size:16px;min-height:46px}
+ .bottom-nav{grid-template-columns:repeat(6,minmax(0,1fr));padding-left:max(8px,env(safe-area-inset-left));padding-right:max(8px,env(safe-area-inset-right))}
+ .bottom-nav a{font-size:9px;padding:5px 1px}
+ .bottom-nav a b{font-size:19px}
+ .mealrow{grid-template-columns:minmax(0,1fr) 68px 54px;gap:5px}
+}
+@media(max-width:350px){
+ .bottom-nav a{font-size:8px}
+ .bottom-nav a b{font-size:17px}
+ .dashboard-top{flex-wrap:wrap}
+}
 
 </style>
 </head>
@@ -719,7 +741,7 @@ $("wlExerciseList").addEventListener("click",e=>{const b=e.target.closest("[data
 
 const BACKUP_SCHEMA="flogym-local-backup";
 function backupStatus(message){const el=$("backupStatus");if(el)el.textContent=message}
-function validDateKey(v){if(typeof v!=="string"||!/^\\d{4}-\\d{2}-\\d{2}$/.test(v))return false;const d=new Date(v+"T00:00:00");return !Number.isNaN(d.getTime())&&dateKey(d)===v}
+function validDateKey(v){if(typeof v!=="string"||!/^\d{4}-\d{2}-\d{2}$/.test(v))return false;const d=new Date(v+"T00:00:00");return !Number.isNaN(d.getTime())&&dateKey(d)===v}
 function safeRecords(rows,kind){
  if(!Array.isArray(rows)||rows.length>2000)throw new Error("ساختار فهرست "+kind+" معتبر نیست.");
  return rows.filter(x=>{
