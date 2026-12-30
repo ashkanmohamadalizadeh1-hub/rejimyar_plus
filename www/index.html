@@ -160,6 +160,65 @@ label{font-size:12px}input,select{background:#fbfefc;border:1px solid #dfebe2;bo
 .weekly-day .weekly-bar{height:5px;background:#e4eee6;border-radius:8px;overflow:hidden;margin-top:6px}.weekly-day .weekly-bar i{display:block;height:100%;background:#27965a;border-radius:8px}
 .weekly-notes{margin:12px 0 0;padding:11px 13px;border-radius:12px;background:#fff;color:#5d7164;font-size:11px;line-height:1.9}
 @media(max-width:520px){.weekly-insights{padding:14px}.weekly-kpis{grid-template-columns:repeat(2,minmax(0,1fr))}.weekly-days{gap:3px}.weekly-day{padding:7px 1px}.weekly-day strong{font-size:9px}}
+
+/* FloGym navy + turquoise visual system */
+:root{
+ color-scheme:light;
+ --green:#087f91;--green-dark:#073b52;--mint:#e5f8fa;--ink:#102c3b;--muted:#6d8793;
+ --navy:#082f46;--navy-2:#0b4058;--turquoise:#21c4c9;--turquoise-soft:#dff8f7;
+ --surface:#ffffff;--line:#d9eaee;
+}
+body{background:radial-gradient(ellipse at 92% 0%,#d7f4f3 0,transparent 34rem),linear-gradient(180deg,#edf5f8 0,#f5f9fa 48%,#eaf3f6 100%);color:var(--ink)}
+.app-header{background:linear-gradient(115deg,#061f33 0%,#0a3b54 62%,#087e8c 100%);border:0;box-shadow:0 10px 28px #062b4030}
+.brand-mark{background:#e5f8fa;border-color:#45cbd0;box-shadow:0 5px 16px #041e2e55}
+.brand-copy strong{color:#f3feff}.brand-copy span,.brand-copy .brand-owner{color:#b9e8ed}
+.today-chip{color:#d8ffff;background:#ffffff16;border-color:#53cbd0}
+.live-clock .clock-time{color:#8df2ed}
+.welcome-hero{background:linear-gradient(120deg,#faffff 0%,#e7f7f9 57%,#cceff0 100%);border-color:#bfe5e9;box-shadow:0 15px 40px #073b5220}
+.welcome-hero:before{background:radial-gradient(circle,#78dadd88 0,transparent 70%)}
+.hero-eyebrow{color:#087d8d;border-color:#bde9eb}
+.hero-copy h1{color:#102f43}.hero-copy h1 em{color:#079ba8}
+.hero-copy p,.hero-points{color:#617d89}
+.hero-orbit{border-color:#45c5ca88}.hero-bowl{background:linear-gradient(145deg,#fff,#dff5f5);box-shadow:0 18px 40px #087e8c28,inset 0 2px 7px #fff}
+.hero-leaf,.hero-spark{color:#0caab5}
+.hero-primary,.dashboard-add{background:linear-gradient(110deg,#073b56,#087e91 70%,#12aeb4);box-shadow:0 8px 18px #087e9130;color:#fff}
+.hero-secondary{color:#087687;border-color:#bde6e8}
+.quick-links a{border-color:#d6e9ed;color:#244b5c;box-shadow:0 5px 15px #073b520b}
+.quick-links a span{background:#e0f6f6;color:#087e91}
+.card,.nutrition-calendar,.weekly-insights{border-color:#dbe9ed;box-shadow:0 9px 28px #073b520d}
+.card h3,.nutrition-calendar h3,.weekly-insights h3{color:#0b6178}
+.card h3:before{background:linear-gradient(#35d2d0,#087d98)}
+input:focus,select:focus{outline:3px solid #b9eff0;border-color:#23b9c1}
+.btn{background:linear-gradient(115deg,#073b56,#087e91 72%,#10aeb5);box-shadow:0 7px 17px #087e9128;color:#fff}
+.ai-secondary{background:#e2f7f7;color:#076c7b;border-color:#bfe8e9}
+.metric{background:linear-gradient(145deg,#fbffff,#e9f7f8);border-color:#d8edef}
+.metric b,.dashboard-kpi strong,.dashboard-progress-head strong,.dashboard-macros b{color:#087b8c}
+.progress-panel,.dashboard-progress,.chart-area,.calorie-chart{background:#f5fbfc;border-color:#d7eaee}
+.progress-track,.dashboard-track{background:#dcebed}
+.progress-fill,.dashboard-fill{background:linear-gradient(90deg,#35d5cf,#087b9b)}
+.dashboard-overview{background:linear-gradient(145deg,#fff 0%,#effafb 58%,#dff5f5 100%);border-color:#cce9ec}
+.dashboard-kicker{color:#078b98}
+.dashboard-kpi,.dashboard-macros>div{border-color:#dcecef;background:#ffffffdf}
+.dashboard-macros em,.weekly-day .weekly-bar i{background:linear-gradient(90deg,#38d3ce,#087e91)}
+.calendar-nav button{background:#effafa;border-color:#cce8eb;color:#087987}
+.calendar-day.logged,.weekly-day.logged{background:#e2f7f6;border-color:#b9e7e7}
+.calendar-day.logged b,.calendar-day.logged small{color:#087986}
+.calendar-day.today{outline-color:#13b9c0}
+.calendar-dot{background:#e2f7f6;border-color:#b9e7e7}
+.weekly-insights{background:linear-gradient(145deg,#fff,#effafb)}
+.weekly-kpi{border-color:#dcecef}
+.weekly-kpi b,.weekly-day strong{color:#087b8c}
+.weekly-notes{background:#f5fbfc;color:#526f7c}
+.bottom-nav{background:#061f33f2;border-color:#15536a;box-shadow:0 0 30px #062d4430}
+.bottom-nav a{color:#b5d3dc}
+.bottom-nav a:hover,.bottom-nav a:focus,.bottom-nav a:active{background:#0d4c61;color:#71eeea}
+#wlDailyMenu{background:linear-gradient(145deg,#f4ffff,#e5f7f7);border-color:#cde9eb}
+.meal-photo-card{border-color:#d8eaed}
+.meal-photo-heading b{color:#087b8c}.meal-photo-heading span{background:#e1f7f6;color:#087b8c}
+.ai-card{background:radial-gradient(circle at 100% 0,#d9f6f4 0,transparent 48%),linear-gradient(145deg,#fff,#effafb);border-color:#cde9ec}
+.ai-icon{background:linear-gradient(145deg,#d5f6f3,#edfafa);border-color:#c3e9e9;color:#087b8c}
+@media(max-width:650px){.bottom-nav{grid-template-columns:repeat(6,minmax(0,1fr));gap:2px}.bottom-nav a{font-size:9px}}
+
 </style>
 </head>
 <body>
@@ -777,12 +836,12 @@ wlRenderPlan();wlRenderExercise();wlRenderCompare();
 calc();renderFoods();updateWalk();drawProgress();updateTotals();updateEstimate();renderHistory();renderNutritionCalendar();renderWeeklyInsights();wlRenderPlan();wlRenderExercise();wlRenderCompare();
 </script>
 <nav class="bottom-nav" aria-label="ناوبری اصلی">
+<a href="#dailyDashboard"><b>⌂</b>خانه</a>
 <a href="#profile"><b>👤</b>مشخصات</a>
-<a href="#energy"><b>📊</b>برنامه من</a>
 <a href="#foods"><b>🍽️</b>ثبت غذا</a>
 <a href="#weightTracker"><b>⚖️</b>وزن</a>
-<a href="#charts"><b>📈</b>نمودار</a>
-<a href="#aiHelper"><b>✦</b>هوش مصنوعی</a>
+<a href="#charts"><b>📈</b>گزارش</a>
+<a href="#aiHelper"><b>✦</b>دستیار</a>
 </nav>
 <script>
 if ("serviceWorker" in navigator) {
