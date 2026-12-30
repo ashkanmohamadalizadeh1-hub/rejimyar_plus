@@ -7,11 +7,11 @@
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="default">
-<meta name="apple-mobile-web-app-title" content="FLOY">
+<meta name="apple-mobile-web-app-title" content="FloGym">
 <link rel="manifest" href="/manifest.webmanifest">
 <link rel="icon" href="/icon.svg" type="image/svg+xml">
 <link rel="apple-touch-icon" href="/icon.svg">
-<title>FLOY | Smart Health & Nutrition</title>
+<title>FloGym | سلامت و تغذیه هوشمند</title>
 <style>
 *{box-sizing:border-box}body{font-family:Tahoma,Arial,sans-serif;margin:0;background:#f3f7f4;color:#203027;line-height:1.7}
 header{background:#237a46;color:white;padding:18px 12px;text-align:center;font-size:22px;font-weight:bold}
@@ -244,7 +244,7 @@ button,input,select{touch-action:manipulation}
 </style>
 </head>
 <body>
-<header class="app-header"><div class="header-inner"><img class="brand-mark" src="/icon.svg" alt="FLOY logo"><div class="brand-copy"><strong>FLOY</strong><span class="brand-owner">ASHKAN MOHAMAD ALIZADEH</span></div><span class="today-chip live-clock" id="liveDateTime" aria-live="off"><span class="clock-date">در حال دریافت تاریخ…</span><strong class="clock-time">--:--:--</strong></span></div></header>
+<header class="app-header"><div class="header-inner"><img class="brand-mark" src="/icon.svg" alt="FloGym logo"><div class="brand-copy"><strong>FloGym</strong><span class="brand-owner">ASHKAN MOHAMAD ALIZADEH</span></div><span class="today-chip live-clock" id="liveDateTime" aria-live="off"><span class="clock-date">در حال دریافت تاریخ…</span><strong class="clock-time">--:--:--</strong></span></div></header>
 <main class="wrap">
 <section class="welcome-hero" aria-label="خوش‌آمدگویی رژیم‌یار">
  <div class="hero-copy"><span class="hero-eyebrow">🌿 همراه هوشمند سبک زندگی سالم</span><h1>قدم‌به‌قدم، به سمت <em>حال بهتر</em></h1><p>برنامه غذایی روزانه، ثبت خوراکی‌ها و روند پیشرفتت؛ همه در یک فضای ساده و منظم.</p><div class="hero-actions"><a class="hero-primary" href="#weightloss">مشاهده برنامه امروز <span>←</span></a><a class="hero-secondary" href="#profile">تنظیم مشخصات</a></div><div class="hero-points"><span>✓ برنامه متناسب با مشخصات</span><span>✓ ثبت و مقایسه روند</span></div></div>
@@ -273,7 +273,7 @@ button,input,select{touch-action:manipulation}
 </section>
 
 <section class="card" id="profile">
-<h3>۱) مشخصات و هدف</h3>
+<h3>مشخصات و هدف</h3>
 <div class="row">
 <div><label for="age">سن (سال)</label><input id="age" type="number" min="15" max="100" value="31"><details class="help"><summary>توضیح این فیلد</summary><p>سن در فرمول سوخت‌وساز پایه اثر دارد. سن واقعی خودت را وارد کن؛ مقدار پیش‌فرض فقط نمونه است.</p></details></div>
 <div><label for="sex">جنسیت</label><select id="sex"><option value="male">مرد</option><option value="female">زن</option></select><details class="help"><summary>توضیح این فیلد</summary><p>فرمول Mifflin–St Jeor برای برآورد سوخت‌وساز پایه، ضریب متفاوتی بر اساس جنسیت در نظر می‌گیرد.</p></details></div>
@@ -301,7 +301,7 @@ button,input,select{touch-action:manipulation}
 <div id="profileError" class="note" role="status"></div>
 </section>
 <section class="card" id="energy">
-<h3>۲) برآورد انرژی روزانه</h3>
+<h3>برآورد انرژی روزانه</h3>
 <div class="results">
 <div class="metric"><b id="bmr">—</b><span>سوخت‌وساز پایه (BMR)</span><details class="metric-help"><summary>این عدد چیست؟</summary><p>انرژی تقریبی موردنیاز بدن در حالت استراحت برای کارکردهای حیاتی مثل تنفس و گردش خون است؛ کالری کل موردنیاز روزانه نیست.</p></details></div>
 <div class="metric"><b id="tdee">—</b><span>مصرف روزانه با فعالیت (TDEE)</span><details class="metric-help"><summary>این عدد چیست؟</summary><p>برآورد انرژی مصرفی کل روز است؛ BMR در ضریب فعالیت ضرب می‌شود. خطای انتخاب سطح فعالیت مستقیماً روی این عدد اثر می‌گذارد.</p></details></div>
@@ -318,8 +318,8 @@ button,input,select{touch-action:manipulation}
 </div>
 <p class="note">محاسبات برآوردی‌اند و بر اساس فرمول Mifflin–St Jeor انجام می‌شوند. نیاز واقعی با ترکیب بدن، شرایط پزشکی و میزان فعالیت تفاوت دارد.</p>
 </section>
-<section class="card" id="weightTracker"><h3>۳) پیگیری وزن و هدف</h3><p class="note">وزن را ترجیحاً صبح و در شرایط مشابه ثبت کن تا روند واقعی بهتر دیده شود.</p><div class="row"><div><label for="weightNow">وزن امروز (کیلوگرم)</label><input id="weightNow" type="number" min="25" max="300" step=".1" placeholder="مثلاً ۷۲"></div><div><label for="weightGoal">وزن هدف (کیلوگرم)</label><input id="weightGoal" type="number" min="25" max="300" step=".1" placeholder="مثلاً ۶۸"></div></div><button class="btn" id="saveWeight" type="button">ثبت وزن امروز</button><p id="weightStatus" class="note" role="status">هنوز وزنی ثبت نشده است.</p><div class="results"><div class="metric"><b id="weightLatest">—</b><span>آخرین وزن ثبت‌شده</span></div><div class="metric"><b id="weightGap">—</b><span>فاصله تا وزن هدف</span></div></div><div class="progress-panel"><div class="progress-heading"><strong>زمان تخمینی رسیدن به هدف کاهش وزن</strong><span>برآورد تقریبی</span></div><div class="results"><div class="metric"><b id="estimateDays">—</b><span>روز تخمینی</span></div><div class="metric"><b id="estimateWeeks">—</b><span>هفته تخمینی</span></div></div><p id="estimateNote" class="note">وزن فعلی و هدف را وارد کن و برنامه کالری را محاسبه کن.</p></div></section><section class="card" id="weightloss">
-<h3>۶) برنامه کاهش وزن اصولی و مقایسه روزانه</h3>
+<section class="card" id="weightTracker"><h3>پیگیری وزن و هدف</h3><p class="note">وزن را ترجیحاً صبح و در شرایط مشابه ثبت کن تا روند واقعی بهتر دیده شود.</p><div class="row"><div><label for="weightNow">وزن امروز (کیلوگرم)</label><input id="weightNow" type="number" min="25" max="300" step=".1" placeholder="مثلاً ۷۲"></div><div><label for="weightGoal">وزن هدف (کیلوگرم)</label><input id="weightGoal" type="number" min="25" max="300" step=".1" placeholder="مثلاً ۶۸"></div></div><button class="btn" id="saveWeight" type="button">ثبت وزن امروز</button><p id="weightStatus" class="note" role="status">هنوز وزنی ثبت نشده است.</p><div class="results"><div class="metric"><b id="weightLatest">—</b><span>آخرین وزن ثبت‌شده</span></div><div class="metric"><b id="weightGap">—</b><span>فاصله تا وزن هدف</span></div></div><div class="progress-panel"><div class="progress-heading"><strong>زمان تخمینی رسیدن به هدف کاهش وزن</strong><span>برآورد تقریبی</span></div><div class="results"><div class="metric"><b id="estimateDays">—</b><span>روز تخمینی</span></div><div class="metric"><b id="estimateWeeks">—</b><span>هفته تخمینی</span></div></div><p id="estimateNote" class="note">وزن فعلی و هدف را وارد کن و برنامه کالری را محاسبه کن.</p></div></section><section class="card" id="weightloss">
+<h3>برنامه کاهش وزن اصولی و مقایسه روزانه</h3>
 <p class="note">این برنامه با وزن، قد، سن، جنسیت و فعالیتی که در مشخصات وارد کرده‌ای تنظیم می‌شود. هدف، کسری انرژی ملایم و قابل‌تداوم است؛ نه گرسنگی یا کاهش وزن سریع.</p>
 <div class="results">
 <div class="metric"><b id="wlTarget">—</b><span>کالری دریافتی پیشنهادی روزانه</span></div>
@@ -353,7 +353,7 @@ button,input,select{touch-action:manipulation}
 <p class="note">این ابزار آموزشی است، نه تشخیص یا نسخه درمانی. در بارداری، شیردهی، زیر ۱۸ سال، سابقه اختلال خوردن یا بیماری‌های مهم، برنامه کاهش وزن باید با متخصص تنظیم شود. اگر ضعف، سرگیجه یا افت عملکرد ایجاد شد، کسری را بیشتر نکن و ارزیابی تخصصی بگیر.</p>
 </section>
 <section class="card" id="foods">
-<h3>۷) ثبت خوراکی‌های امروز</h3>
+<h3>ثبت خوراکی‌های امروز</h3>
 <div class="row">
 <div><label for="q">جستجوی غذا</label><input id="q" placeholder="مثلاً برنج یا خرما"></div>
 <div><label for="g">مقدار (گرم یا میلی‌لیتر)</label><input id="g" type="number" min="1" value="100"></div>
@@ -375,7 +375,7 @@ button,input,select{touch-action:manipulation}
 <p class="note">سبد غذایی گسترش‌یافته است. مواد غذایی ساده با مقادیر مرجع تقریبی و غذاهای ترکیبی ایرانی با دستور رایج تخمین زده شده‌اند؛ این اعداد آزمایشگاهی یا قطعی نیستند. برای غذای خانگی، وزن مواد اولیه و روغن دقیق‌ترین روش است.</p><p class="note">منابع مرجع: USDA FoodData Central برای مواد غذایی پایه؛ غذاهای ترکیبی ایرانی برآورد دستورمحور هستند و باید با دستور واقعی تطبیق داده شوند.</p>
 </section>
 <section class="card" id="activity">
-<h3>۸) تخمین تردمیل</h3>
+<h3>تخمین تردمیل</h3>
 <label for="sp">سرعت</label>
 <select id="sp"><option value="3">۳ کیلومتر بر ساعت</option><option value="4">۴ کیلومتر بر ساعت</option><option value="5" selected>۵ کیلومتر بر ساعت</option><option value="6">۶ کیلومتر بر ساعت</option><option value="8">۸ کیلومتر بر ساعت (دویدن)</option></select>
 <div id="walkInfo" class="nums"></div>
@@ -390,7 +390,7 @@ button,input,select{touch-action:manipulation}
 <div class="weekly-kpis" id="weeklyKpis"><div class="weekly-kpi"><b>—</b><span>در انتظار داده</span></div></div>
 <div class="weekly-days" id="weeklyDays"></div><p class="weekly-notes" id="weeklyNotes">با ثبت غذا و وزن، گزارش هفتگی اینجا به‌روز می‌شود.</p>
 </section>
-<section class="card" id="charts"><h3>۴) نمودار پیشرفت</h3><strong class="chart-title">روند تغییر وزن</strong><div id="weightChart" class="chart-area"><p class="note">برای نمایش نمودار، حداقل دو بار وزن ثبت کن.</p></div><strong class="chart-title">کالری مصرفی روزهای اخیر</strong><div id="calorieChart" class="calorie-chart"><p class="note">با ثبت خوراکی‌ها، روند کالری روزانه اینجا نمایش داده می‌شود.</p></div><p class="note">اطلاعات نمودار روی همین مرورگر و دستگاه ذخیره می‌شود؛ با پاک‌کردن داده‌های مرورگر ممکن است از بین برود.</p></section><section class="card" id="history"><h3>۵) حافظه و مقایسه سوابق</h3><p class="note">گزارش وزن و کالری را برای امروز، این هفته یا این ماه ببین و با بازه قبلی مقایسه کن.</p><label for="historyPeriod">بازه گزارش</label><select id="historyPeriod"><option value="day">امروز با دیروز</option><option value="week" selected>این هفته با هفته قبل</option><option value="month">این ماه با ماه قبل</option></select><div id="historyReport" class="progress-panel"><p class="note">با ثبت وزن و خوراکی‌ها، گزارش اینجا ساخته می‌شود.</p></div><p class="note">سوابق روی همین مرورگر و دستگاه ذخیره می‌شوند. برای نگهداری بلندمدت، داده‌های مرورگر را پاک نکن.</p></section><section class="card" id="dataBackup">
+<section class="card" id="charts"><h3>نمودار پیشرفت</h3><strong class="chart-title">روند تغییر وزن</strong><div id="weightChart" class="chart-area"><p class="note">برای نمایش نمودار، حداقل دو بار وزن ثبت کن.</p></div><strong class="chart-title">کالری مصرفی روزهای اخیر</strong><div id="calorieChart" class="calorie-chart"><p class="note">با ثبت خوراکی‌ها، روند کالری روزانه اینجا نمایش داده می‌شود.</p></div><p class="note">اطلاعات نمودار روی همین مرورگر و دستگاه ذخیره می‌شود؛ با پاک‌کردن داده‌های مرورگر ممکن است از بین برود.</p></section><section class="card" id="history"><h3>۵) حافظه و مقایسه سوابق</h3><p class="note">گزارش وزن و کالری را برای امروز، این هفته یا این ماه ببین و با بازه قبلی مقایسه کن.</p><label for="historyPeriod">بازه گزارش</label><select id="historyPeriod"><option value="day">امروز با دیروز</option><option value="week" selected>این هفته با هفته قبل</option><option value="month">این ماه با ماه قبل</option></select><div id="historyReport" class="progress-panel"><p class="note">با ثبت وزن و خوراکی‌ها، گزارش اینجا ساخته می‌شود.</p></div><p class="note">سوابق روی همین مرورگر و دستگاه ذخیره می‌شوند. برای نگهداری بلندمدت، داده‌های مرورگر را پاک نکن.</p></section><section class="card" id="dataBackup">
 <h3>پشتیبان‌گیری و انتقال اطلاعات</h3>
 <p class="note">از سوابق وزن، کالری، فعالیت، هدف وزن و وعده‌های ثبت‌شده نسخه JSON بگیر و روی گوشی دیگر بازیابی کن. فایل پشتیبان را در فضای امن خودت نگه دار؛ این فایل ممکن است اطلاعات شخصی داشته باشد.</p>
 <div class="row">
