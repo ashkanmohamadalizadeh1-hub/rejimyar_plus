@@ -298,7 +298,7 @@ function renderFoods(){
   return '<details class="food-folder" '+(q?'open':'')+'><summary>'+cat+'<span class="folder-count">'+items.length+' مورد</span></summary><div class="folder-items">'+items.map(({f,i})=>{
    const refId=FOOD_REF_ALIASES[f[0]],ref=refId?FOOD_REFERENCE_BY_ID[refId]:null;
    const sourceNote=ref
-    ? '<p class="note">منبع مرجع: '+ref.source_dataset+' · مقدار به ازای ۱۰۰ گرم · <a href="'+ref.source_search_url+'" target="_blank" rel="noopener">مشاهده رکورد در USDA</a></p>'
+    ? '<p class="note">منبع مرجع: '+ref.source_dataset+' · مقدار به ازای ۱۰۰ گرم · '+(ref.common_portion?ref.common_portion+' · ':'')+'<a href="'+ref.source_search_url+'" target="_blank" rel="noopener">مشاهده رکورد در USDA</a></p>'
     : (f[5]==="غذای ایرانی"||f[5]==="غذای ترکیبی")
       ? '<p class="note">وضعیت داده: تخمینی و وابسته به دستور پخت؛ مقدار واقعی با وزن مواد اولیه، روغن و وزن نهایی غذا محاسبه می‌شود.</p>'
       : '<p class="note">وضعیت داده: منبع دقیق این مورد هنوز در کاتالوگ مستند FloGym تأیید نشده است؛ مقدار فعلی را مرجع قطعی تلقی نکن.</p>';
