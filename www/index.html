@@ -247,7 +247,17 @@ label{font-size:12px}input,select{background:#fbfefc;border:1px solid #dfebe2;bo
 <div class="weekly-kpis" id="weeklyKpis"><div class="weekly-kpi"><b>—</b><span>در انتظار داده</span></div></div>
 <div class="weekly-days" id="weeklyDays"></div><p class="weekly-notes" id="weeklyNotes">با ثبت غذا و وزن، گزارش هفتگی اینجا به‌روز می‌شود.</p>
 </section>
-<section class="card" id="charts"><h3>۴) نمودار پیشرفت</h3><strong class="chart-title">روند تغییر وزن</strong><div id="weightChart" class="chart-area"><p class="note">برای نمایش نمودار، حداقل دو بار وزن ثبت کن.</p></div><strong class="chart-title">کالری مصرفی روزهای اخیر</strong><div id="calorieChart" class="calorie-chart"><p class="note">با ثبت خوراکی‌ها، روند کالری روزانه اینجا نمایش داده می‌شود.</p></div><p class="note">اطلاعات نمودار روی همین مرورگر و دستگاه ذخیره می‌شود؛ با پاک‌کردن داده‌های مرورگر ممکن است از بین برود.</p></section><section class="card" id="history"><h3>۵) حافظه و مقایسه سوابق</h3><p class="note">گزارش وزن و کالری را برای امروز، این هفته یا این ماه ببین و با بازه قبلی مقایسه کن.</p><label for="historyPeriod">بازه گزارش</label><select id="historyPeriod"><option value="day">امروز با دیروز</option><option value="week" selected>این هفته با هفته قبل</option><option value="month">این ماه با ماه قبل</option></select><div id="historyReport" class="progress-panel"><p class="note">با ثبت وزن و خوراکی‌ها، گزارش اینجا ساخته می‌شود.</p></div><p class="note">سوابق روی همین مرورگر و دستگاه ذخیره می‌شوند. برای نگهداری بلندمدت، داده‌های مرورگر را پاک نکن.</p></section><section class="card" id="weightloss">
+<section class="card" id="charts"><h3>۴) نمودار پیشرفت</h3><strong class="chart-title">روند تغییر وزن</strong><div id="weightChart" class="chart-area"><p class="note">برای نمایش نمودار، حداقل دو بار وزن ثبت کن.</p></div><strong class="chart-title">کالری مصرفی روزهای اخیر</strong><div id="calorieChart" class="calorie-chart"><p class="note">با ثبت خوراکی‌ها، روند کالری روزانه اینجا نمایش داده می‌شود.</p></div><p class="note">اطلاعات نمودار روی همین مرورگر و دستگاه ذخیره می‌شود؛ با پاک‌کردن داده‌های مرورگر ممکن است از بین برود.</p></section><section class="card" id="history"><h3>۵) حافظه و مقایسه سوابق</h3><p class="note">گزارش وزن و کالری را برای امروز، این هفته یا این ماه ببین و با بازه قبلی مقایسه کن.</p><label for="historyPeriod">بازه گزارش</label><select id="historyPeriod"><option value="day">امروز با دیروز</option><option value="week" selected>این هفته با هفته قبل</option><option value="month">این ماه با ماه قبل</option></select><div id="historyReport" class="progress-panel"><p class="note">با ثبت وزن و خوراکی‌ها، گزارش اینجا ساخته می‌شود.</p></div><p class="note">سوابق روی همین مرورگر و دستگاه ذخیره می‌شوند. برای نگهداری بلندمدت، داده‌های مرورگر را پاک نکن.</p></section><section class="card" id="dataBackup">
+<h3>پشتیبان‌گیری و انتقال اطلاعات</h3>
+<p class="note">از سوابق وزن، کالری، فعالیت، هدف وزن و وعده‌های ثبت‌شده نسخه JSON بگیر و روی گوشی دیگر بازیابی کن. فایل پشتیبان را در فضای امن خودت نگه دار؛ این فایل ممکن است اطلاعات شخصی داشته باشد.</p>
+<div class="row">
+<button class="btn" id="exportBackup" type="button">⬇ دریافت فایل پشتیبان</button>
+<button class="btn ai-secondary" id="chooseBackup" type="button">⬆ انتخاب فایل برای بازیابی</button>
+</div>
+<input id="backupFile" type="file" accept=".json,application/json" hidden>
+<p id="backupStatus" class="note" role="status" aria-live="polite">بازیابی به‌صورت ادغام انجام می‌شود؛ داده‌های فعلی پاک یا بی‌صدا جایگزین نمی‌شوند.</p>
+</section>
+<section class="card" id="weightloss">
 <h3>۶) برنامه کاهش وزن اصولی و مقایسه روزانه</h3>
 <p class="note">این برنامه با وزن، قد، سن، جنسیت و فعالیتی که در مشخصات وارد کرده‌ای تنظیم می‌شود. هدف، کسری انرژی ملایم و قابل‌تداوم است؛ نه گرسنگی یا کاهش وزن سریع.</p>
 <div class="results">
@@ -647,6 +657,77 @@ function wlAddExercise(){
 }
 $("wlAddExercise").addEventListener("click",wlAddExercise);
 $("wlExerciseList").addEventListener("click",e=>{const b=e.target.closest("[data-wl-remove]");if(!b)return;const rows=wlDay(todayKey()),item=rows[Number(b.dataset.wlRemove)];if(!item)return;const idx=wlExerciseRecords.indexOf(item);if(idx>=0)wlExerciseRecords.splice(idx,1);writeStore(WL_STORE,wlExerciseRecords);wlRenderExercise();wlRenderCompare()});
+
+const BACKUP_SCHEMA="flogym-local-backup";
+function backupStatus(message){const el=$("backupStatus");if(el)el.textContent=message}
+function validDateKey(v){if(typeof v!=="string"||!/^\\d{4}-\\d{2}-\\d{2}$/.test(v))return false;const d=new Date(v+"T00:00:00");return !Number.isNaN(d.getTime())&&dateKey(d)===v}
+function safeRecords(rows,kind){
+ if(!Array.isArray(rows)||rows.length>2000)throw new Error("ساختار فهرست "+kind+" معتبر نیست.");
+ return rows.filter(x=>{
+  if(!x||typeof x!=="object"||!validDateKey(x.date))return false;
+  if(kind==="weights")return Number.isFinite(Number(x.kg))&&Number(x.kg)>=25&&Number(x.kg)<=300;
+  if(kind==="calories")return Number.isFinite(Number(x.kcal))&&Number(x.kcal)>=0&&Number(x.kcal)<=20000&&(!("target"in x)||Number(x.target)>=0&&Number(x.target)<=20000);
+  if(kind==="exercise")return typeof x.name==="string"&&x.name.length<=120&&Number(x.minutes)>=1&&Number(x.minutes)<=600&&Number(x.kcal)>=0&&Number(x.kcal)<=10000;
+  return false;
+ });
+}
+function exportFloGymBackup(){
+ try{
+  const payload={schema:BACKUP_SCHEMA,version:1,exportedAt:new Date().toISOString(),data:{
+   weights:weightRecords,calories:calorieRecords,goal:localStorage.getItem(STORE.goal)||"",
+   meals:JSON.parse(localStorage.getItem(MEAL_STORE)||"null"),
+   exercise:wlExerciseRecords
+  }};
+  const blob=new Blob([JSON.stringify(payload,null,2)],{type:"application/json"});
+  const url=URL.createObjectURL(blob),a=document.createElement("a");
+  a.href=url;a.download="flogym-backup-"+todayKey()+".json";document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(url),1000);
+  backupStatus("فایل پشتیبان ساخته شد. آن را در محل امنی نگه دار؛ هنوز نسخه‌ای روی سرور ذخیره نشده است.");
+ }catch(e){backupStatus("ساخت فایل پشتیبان ناموفق بود: "+e.message)}
+}
+function mergeByDate(current,incoming,key){
+ const out=Array.isArray(current)?current.slice():[],seen=new Set(out.map(x=>key(x)));
+ let added=0,skipped=0;
+ incoming.forEach(x=>{const k=key(x);if(seen.has(k)){skipped++;return}out.push(x);seen.add(k);added++});
+ return {rows:out,added,skipped};
+}
+async function importFloGymBackup(file){
+ if(!file)return;
+ if(file.size>5*1024*1024){backupStatus("فایل بیش از ۵ مگابایت است و پذیرفته نشد.");return}
+ try{
+  const raw=JSON.parse(await file.text());
+  if(!raw||raw.schema!==BACKUP_SCHEMA||raw.version!==1||!raw.data)throw new Error("نسخه یا قالب فایل پشتیبان پشتیبانی نمی‌شود.");
+  const d=raw.data;
+  const incomingW=safeRecords(d.weights||[],"weights");
+  const incomingC=safeRecords(d.calories||[],"calories");
+  const incomingE=safeRecords(d.exercise||[],"exercise");
+  let incomingMeals=[];
+  if(d.meals!==null&&d.meals!==undefined){
+   if(typeof d.meals!=="object"||!validDateKey(d.meals.date)||!Array.isArray(d.meals.items)||d.meals.items.length>500)throw new Error("ساختار وعده‌های غذایی معتبر نیست.");
+   incomingMeals=d.meals.items.filter(m=>m&&typeof m.name==="string"&&m.name.length<=120&&typeof m.mealType==="string"&&Number(m.grams)>0&&Number(m.grams)<=10000&&["kcal","protein","carbs","fat"].every(k=>Number.isFinite(Number(m[k]))&&Number(m[k])>=0&&Number(m[k])<=100000));
+  }
+  if(d.goal!==undefined&&d.goal!==""&&(!Number.isFinite(Number(d.goal))||Number(d.goal)<25||Number(d.goal)>300))throw new Error("وزن هدف در فایل معتبر نیست.");
+  const w=mergeByDate(weightRecords,incomingW,x=>x.date);
+  const c=mergeByDate(calorieRecords,incomingC,x=>x.date);
+  const e=mergeByDate(wlExerciseRecords,incomingE,x=>[x.date,x.name,x.minutes,x.kcal].join("|"));
+  let mealAdded=0,mealSkipped=0;
+  if(d.meals&&d.meals.date===todayKey()){
+   const existing=loadMeals(),combined=existing.slice(),keys=new Set(existing.map(x=>JSON.stringify(x)));
+   incomingMeals.forEach(m=>{const k=JSON.stringify(m);if(keys.has(k))mealSkipped++;else{combined.push(m);keys.add(k);mealAdded++}});
+   meals=combined;persistMeals();
+  }else if(d.meals&&d.meals.date!==todayKey()){mealSkipped=incomingMeals.length}
+  weightRecords=w.rows.sort((a,b)=>a.date.localeCompare(b.date)).slice(-2000);
+  calorieRecords=c.rows.sort((a,b)=>a.date.localeCompare(b.date)).slice(-365);
+  wlExerciseRecords=e.rows.sort((a,b)=>a.date.localeCompare(b.date)).slice(-2000);
+  if(!writeStore(STORE.weights,weightRecords)||!writeStore(STORE.calories,calorieRecords)||!writeStore(WL_STORE,wlExerciseRecords))throw new Error("ذخیره‌سازی کامل نشد؛ فضای مرورگر یا دسترسی ذخیره‌سازی را بررسی کن.");
+  let goalNote="";if(d.goal&&!localStorage.getItem(STORE.goal)){localStorage.setItem(STORE.goal,String(d.goal));$("weightGoal").value=String(d.goal);goalNote=" هدف وزن هم اضافه شد."}
+  drawProgress();renderHistory();renderNutritionCalendar();renderWeeklyInsights();wlRenderExercise();wlRenderCompare();updateTotals();
+  backupStatus("بازیابی ادغامی انجام شد: وزن "+w.added+"، روز کالری "+c.added+"، فعالیت "+e.added+" و وعده امروز "+mealAdded+" مورد اضافه شد؛ موارد تکراری یا وعده‌های روزهای دیگر نادیده گرفته شدند."+goalNote+" داده‌های قبلی حذف نشدند.");
+ }catch(e){backupStatus("فایل بازیابی نشد: "+e.message)}
+}
+$("exportBackup").addEventListener("click",exportFloGymBackup);
+$("chooseBackup").addEventListener("click",()=>$("backupFile").click());
+$("backupFile").addEventListener("change",e=>{const file=e.target.files&&e.target.files[0];if(file)importFloGymBackup(file);e.target.value=""});
+
 function helperReply(){
  const q=($("aiQuestion").value||"").trim().toLocaleLowerCase("fa");
  const latest=weightRecords.length?weightRecords[weightRecords.length-1].kg:Number($("w").value)||0;
