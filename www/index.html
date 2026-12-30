@@ -106,6 +106,32 @@ label{font-size:12px}input,select{background:#fbfefc;border:1px solid #dfebe2;bo
 /* Live local date and time in header */
 .live-clock{display:flex;flex-direction:column;align-items:center;gap:1px;min-width:132px;padding:6px 12px;line-height:1.45;font-variant-numeric:tabular-nums}.clock-date{font-size:10px;font-weight:600;white-space:nowrap}.clock-time{font-size:17px;letter-spacing:.5px;color:#087442;direction:ltr}.app-header .today-chip{margin-right:auto}
 @media(max-width:420px){.live-clock{min-width:110px;padding:5px 8px}.clock-date{font-size:9px}.clock-time{font-size:15px}.header-inner{gap:8px}}
+
+/* Daily dashboard overview */
+.dashboard-overview{position:relative;overflow:hidden;margin:18px 0 22px;padding:22px;border:1px solid #dceee2;border-radius:25px;background:linear-gradient(145deg,#fff 0%,#f2faf4 58%,#e7f6ec 100%);box-shadow:0 12px 30px #17472b0c}
+.dashboard-top{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:17px}
+.dashboard-kicker{font-size:9px;letter-spacing:1.6px;font-weight:800;color:#268354}
+.dashboard-top h2{margin:3px 0 0;font-size:23px;color:#173b28}
+.dashboard-top p{margin:2px 0 0;color:#7a8a7f;font-size:11px}
+.dashboard-add{display:inline-flex;align-items:center;justify-content:center;min-height:40px;padding:0 14px;border-radius:12px;background:#137c49;color:#fff;text-decoration:none;font-size:12px;font-weight:bold;white-space:nowrap;box-shadow:0 6px 15px #13834d24}
+.dashboard-kpis{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:9px}
+.dashboard-kpi{min-width:0;padding:13px;border:1px solid #e3eee6;border-radius:16px;background:#ffffffd9}
+.dashboard-kpi span,.dashboard-kpi small{display:block;color:#718278;font-size:10px}
+.dashboard-kpi strong{display:block;margin:4px 0 0;color:#116b40;font-size:clamp(19px,3vw,26px);font-variant-numeric:tabular-nums;overflow-wrap:anywhere}
+.dashboard-progress{margin-top:13px;padding:14px 15px;border:1px solid #deeee3;border-radius:16px;background:#ffffffc9}
+.dashboard-progress-head,.dashboard-progress-foot{display:flex;justify-content:space-between;gap:10px;align-items:center}
+.dashboard-progress-head{font-size:12px;color:#345a41}.dashboard-progress-head strong{color:#147747}
+.dashboard-track{height:10px;margin:10px 0 8px;border-radius:20px;background:#e6efe8;overflow:hidden}
+.dashboard-fill{height:100%;width:0;border-radius:20px;background:linear-gradient(90deg,#5bc780,#11804a);transition:width .25s ease}
+.dashboard-progress-foot{font-size:10px;color:#7a897f}
+.dashboard-macros{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin-top:12px}
+.dashboard-macros>div{min-width:0;padding:10px 11px;border:1px solid #e3eee6;border-radius:14px;background:#ffffffb8}
+.dashboard-macros span{font-size:10px;color:#66796c}.dashboard-macros b{float:left;font-size:10px;color:#285d3e}
+.dashboard-macros i{display:block;height:6px;margin-top:9px;border-radius:10px;background:#e7efe9;overflow:hidden}
+.dashboard-macros em{display:block;width:0;height:100%;border-radius:10px;background:#38a96a}
+.dashboard-footnote{margin:12px 0 0;color:#7b897f;font-size:10px;line-height:1.8}
+@media(max-width:650px){.dashboard-overview{padding:16px;border-radius:20px}.dashboard-top h2{font-size:20px}.dashboard-kpis{grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}.dashboard-kpi{padding:11px}.dashboard-macros{gap:7px}.dashboard-macros>div{padding:9px 8px}}
+@media(max-width:360px){.dashboard-top{align-items:flex-start}.dashboard-add{min-height:36px;padding:0 10px;font-size:10px}.dashboard-macros span,.dashboard-macros b{font-size:9px}}
 </style>
 </head>
 <body>
@@ -116,6 +142,26 @@ label{font-size:12px}input,select{background:#fbfefc;border:1px solid #dfebe2;bo
  <div class="hero-art" aria-hidden="true"><div class="hero-orbit orbit-one"></div><div class="hero-orbit orbit-two"></div><div class="hero-leaf">🌱</div><div class="hero-bowl">🥗</div><span class="hero-spark spark-one">✦</span><span class="hero-spark spark-two">✧</span></div>
 </section>
 <nav class="quick-links" aria-label="دسترسی سریع"><a href="#weightloss"><span>🍽️</span>برنامه غذایی</a><a href="#foods"><span>🥑</span>ثبت خوراکی</a><a href="#charts"><span>📈</span>نمودارها</a><a href="#aiHelper"><span>✦</span>دستیار</a></nav>
+<section class="dashboard-overview" id="dailyDashboard" aria-label="داشبورد روزانه">
+ <div class="dashboard-top"><div><span class="dashboard-kicker">FLOGYM · DAILY OVERVIEW</span><h2>خلاصه امروزت</h2><p id="dashboardDate">نمای کلی ثبت‌های امروز</p></div><a href="#foods" class="dashboard-add">＋ ثبت غذا</a></div>
+ <div class="dashboard-kpis">
+  <article class="dashboard-kpi"><span>کالری دریافت‌شده</span><strong id="dashEaten">۰</strong><small>کیلوکالری امروز</small></article>
+  <article class="dashboard-kpi"><span>باقی‌مانده تا هدف</span><strong id="dashRemaining">—</strong><small>کیلوکالری</small></article>
+  <article class="dashboard-kpi"><span>پروتئین ثبت‌شده</span><strong id="dashProtein">۰</strong><small>گرم امروز</small></article>
+  <article class="dashboard-kpi"><span>آخرین وزن</span><strong id="dashWeight">—</strong><small id="dashWeightDate">هنوز ثبت نشده</small></article>
+ </div>
+ <div class="dashboard-progress">
+  <div class="dashboard-progress-head"><b>پیشرفت هدف کالری</b><strong id="dashPercent">۰٪</strong></div>
+  <div class="dashboard-track"><div id="dashCalorieFill" class="dashboard-fill"></div></div>
+  <div class="dashboard-progress-foot"><span id="dashMealCount">۰ وعده ثبت‌شده</span><span id="dashTargetText">هدف روزانه: محاسبه نشده</span></div>
+ </div>
+ <div class="dashboard-macros" aria-label="پیشرفت درشت‌مغذی‌ها">
+  <div><span>پروتئین</span><b id="dashProteinGoal">—</b><i><em id="dashProteinFill"></em></i></div>
+  <div><span>کربوهیدرات</span><b id="dashCarbsGoal">—</b><i><em id="dashCarbsFill"></em></i></div>
+  <div><span>چربی</span><b id="dashFatGoal">—</b><i><em id="dashFatFill"></em></i></div>
+ </div>
+ <p class="dashboard-footnote">اعداد بر اساس خوراکی‌هایی است که امروز در همین دستگاه ثبت کرده‌ای؛ ثبت‌نکردن غذا به معنی صفر بودن مصرف واقعی نیست.</p>
+</section>
 
 <section class="card" id="profile">
 <h3>۱) مشخصات و هدف</h3>
@@ -306,6 +352,29 @@ function renderFoods(){
   }).join("")+'</div></details>';
  }).join("")||'<p class="note">موردی پیدا نشد؛ املای دیگری امتحان کن.</p>';
 }
+
+function renderDailyDashboard(){
+ const num=id=>Number((($(id).textContent)||"").replace(/[۰-۹]/g,d=>"۰۱۲۳۴۵۶۷۸۹".indexOf(d)).replace(/[^0-9.]/g,""))||0;
+ const eaten=meals.reduce((a,m)=>a+m.kcal,0),protein=meals.reduce((a,m)=>a+(m.protein||0),0),carbs=meals.reduce((a,m)=>a+(m.carbs||0),0),fat=meals.reduce((a,m)=>a+(m.fat||0),0);
+ const target=num("target"),pGoal=num("protein"),cGoal=num("carbs"),fGoal=num("fat");
+ const pct=target?Math.min(100,Math.round(eaten/target*100)):0,remaining=target?target-eaten:null;
+ $("dashboardDate").textContent=new Intl.DateTimeFormat("fa-IR",{weekday:"long",year:"numeric",month:"long",day:"numeric"}).format(new Date());
+ $("dashEaten").textContent=faNum(eaten,0);
+ $("dashRemaining").textContent=remaining===null?"—":faNum(remaining,0);
+ $("dashProtein").textContent=faNum(protein,1);
+ const latest=weightRecords.length?weightRecords[weightRecords.length-1]:null;
+ $("dashWeight").textContent=latest?faNum(latest.kg,1)+" kg":"—";
+ $("dashWeightDate").textContent=latest?latest.date:"هنوز ثبت نشده";
+ $("dashPercent").textContent=target?faNum(pct,0)+"٪":"—";
+ $("dashCalorieFill").style.width=pct+"%";
+ $("dashMealCount").textContent=faNum(meals.length,0)+" مورد غذایی ثبت‌شده";
+ $("dashTargetText").textContent=target?"هدف روزانه: "+faNum(target,0)+" kcal":"هدف روزانه: محاسبه نشده";
+ const setMacro=(value,goal,labelId,fillId)=>{$(labelId).textContent=goal?faNum(value,0)+" / "+faNum(goal,0)+" g":"هدف محاسبه نشده";$(fillId).style.width=goal?Math.min(100,value/goal*100)+"%":"0%"};
+ setMacro(protein,pGoal,"dashProteinGoal","dashProteinFill");
+ setMacro(carbs,cGoal,"dashCarbsGoal","dashCarbsFill");
+ setMacro(fat,fGoal,"dashFatGoal","dashFatFill");
+}
+
 function updateTotals(){
  const eaten=meals.reduce((s,m)=>s+m.kcal,0);
  const protein=meals.reduce((s,m)=>s+(m.protein||0),0),carbs=meals.reduce((s,m)=>s+(m.carbs||0),0),fat=meals.reduce((s,m)=>s+(m.fat||0),0);
@@ -318,7 +387,7 @@ function updateTotals(){
  $("calorieBar").style.width=pct+"%";
  $("progressLabel").textContent=!tdee?"ابتدا مشخصات را محاسبه کن":plannedDeficit<=0?"برای کاهش وزن، هدف کاهش وزن را انتخاب کن":actualDeficit<0?"امروز مازاد انرژی ثبت شده":Math.round(actualDeficit).toLocaleString("fa-IR")+" کالری کسری · "+pct+"٪ از کسری پیشنهادی";
  $("mealList").innerHTML=meals.length?meals.map((m,i)=>'<div class="food"><b>'+m.mealType+'</b> · '+m.name+' · '+m.grams+' گرم · '+Math.round(m.kcal)+' کالری <button data-remove="'+i+'" style="width:auto;padding:4px 9px;margin-right:6px">حذف</button></div>').join(""):'<p class="note">هنوز غذایی ثبت نکرده‌ای. از فهرست بالا یک خوراکی انتخاب کن.</p>';
- persistMeals();saveCalorieDay();
+ persistMeals();saveCalorieDay();renderDailyDashboard();
 }
 
 const STORE={weights:"rejimyar_weights_v1",calories:"rejimyar_calories_v1",goal:"rejimyar_weight_goal_v1"};
