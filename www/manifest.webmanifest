@@ -11,12 +11,55 @@
   "orientation": "portrait",
   "background_color": "#f3faf5",
   "theme_color": "#13834d",
-  "categories": ["health", "lifestyle", "food"],
+  "categories": [
+    "health",
+    "lifestyle",
+    "food"
+  ],
   "icons": [
-    { "src": "/icon.svg", "sizes": "any", "type": "image/svg+xml", "purpose": "any maskable" }
+    {
+      "src": "/icon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any maskable"
+    }
   ],
   "shortcuts": [
-    { "name": "ثبت خوراکی و وعده‌ها", "short_name": "ثبت غذا", "url": "/#foods", "icons": [{ "src": "/icon.svg", "sizes": "any", "type": "image/svg+xml" }] },
-    { "name": "نمودارهای پیشرفت", "short_name": "نمودارها", "url": "/#charts", "icons": [{ "src": "/icon.svg", "sizes": "any", "type": "image/svg+xml" }] }
+    {
+      "name": "ثبت خوراکی و وعده‌ها",
+      "short_name": "ثبت غذا",
+      "url": "/#foods",
+      "icons": [
+        {
+          "src": "/icon.svg",
+          "sizes": "any",
+          "type": "image/svg+xml"
+        }
+      ]
+    },
+    {
+      "name": "نمودارهای پیشرفت",
+      "short_name": "نمودارها",
+      "url": "/#charts",
+      "icons": [
+        {
+          "src": "/icon.svg",
+          "sizes": "any",
+          "type": "image/svg+xml"
+        }
+      ]
+    },
+    {
+      "name": "آکادمی آموزش Python و Pandas",
+      "short_name": "آکادمی",
+      "url": "/academy.html",
+      "icons": [
+        {
+          "src": "/icon.svg",
+          "sizes": "any",
+          "type": "image/svg+xml"
+        }
+      ]
+    }
   ]
 }
