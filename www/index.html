@@ -61,7 +61,7 @@ input:focus,select:focus{outline:2px solid #9bd5b2;border-color:#45a66c}
 .mealrow button{border-radius:9px}
 #mealList .food{background:#fbfdfb;border:1px solid #edf2ee;border-radius:12px;padding:9px 10px;margin:7px 0}
 .note{line-height:1.8}
-.bottom-nav{position:fixed;z-index:20;bottom:0;left:0;right:0;background:#ffffffed;backdrop-filter:blur(14px);border-top:1px solid #e5ece7;padding:8px max(12px,env(safe-area-inset-left)) calc(8px + env(safe-area-inset-bottom));display:grid;grid-template-columns:repeat(6,1fr);gap:5px}
+.bottom-nav{position:fixed;z-index:20;bottom:0;left:0;right:0;background:#ffffffed;backdrop-filter:blur(14px);border-top:1px solid #e5ece7;padding:8px max(12px,env(safe-area-inset-left)) calc(8px + env(safe-area-inset-bottom));display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:5px}
 .bottom-nav a{color:#627268;text-decoration:none;text-align:center;font-size:10px;padding:5px 2px;border-radius:11px;display:flex;flex-direction:column;align-items:center;gap:2px}
 .bottom-nav a b{font-size:18px;font-weight:400;line-height:1.2}
 .bottom-nav a:active,.bottom-nav a:hover{background:#eaf6ee;color:#176b43}
@@ -512,6 +512,7 @@ calc();renderFoods();updateWalk();drawProgress();updateTotals();updateEstimate()
 <a href="#weightTracker"><b>⚖️</b>وزن</a>
 <a href="#charts"><b>📈</b>نمودار</a>
 <a href="#aiHelper"><b>✦</b>هوش مصنوعی</a>
+<a href="/academy.html"><b>🎓</b>آکادمی</a>
 </nav>
 <script>
 (() => {

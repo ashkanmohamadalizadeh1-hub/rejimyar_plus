@@ -1,0 +1,95 @@
+<!doctype html>
+<html lang="fa" dir="rtl">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#13834d"><title>آکادمی یادگیری | رژیم‌یار</title>
+<link rel="manifest" href="/manifest.webmanifest">
+<style>
+:root{--g:#137b49;--dark:#105b38;--mint:#eaf7ef;--ink:#1c3025;--muted:#718078}*{box-sizing:border-box}body{margin:0;background:#f4f8f5;color:var(--ink);font:14px/1.9 Tahoma,Arial,sans-serif}.top{background:linear-gradient(120deg,#105b38,#22945c);color:white;padding:22px max(16px,calc((100% - 1120px)/2)) 26px}.top a{color:#e5fff0;text-decoration:none}.top h1{font-size:26px;margin:12px 0 3px}.top p{margin:0;color:#d9f3e2}.layout{max-width:1120px;margin:18px auto;padding:0 14px;display:grid;grid-template-columns:270px 1fr;gap:16px}.side,.panel{background:#fff;border:1px solid #e4eee7;border-radius:18px;padding:16px;box-shadow:0 6px 22px #16452b0b}.side{align-self:start;position:sticky;top:12px}.side h2,.panel h2{margin:0 0 12px;color:#176b43;font-size:17px}.side button,.tabs button{width:100%;text-align:right;background:#f4faf6;border:1px solid #e4eee7;color:#315b40;padding:10px;border-radius:10px;margin:4px 0;cursor:pointer}.side button.active,.tabs button.active{background:#e2f5e9;border-color:#a9d8b8;color:#105b38;font-weight:bold}.search,input,select,textarea{width:100%;border:1px solid #dce8df;border-radius:10px;padding:11px;font:inherit;background:#fbfdfb;color:var(--ink)}.tabs{display:flex;gap:7px;flex-wrap:wrap;margin-bottom:12px}.tabs button{width:auto;margin:0}.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-bottom:14px}.stat{background:#f0f8f2;border-radius:12px;padding:10px;text-align:center}.stat b{display:block;color:#126a40;font-size:20px}.muted{color:var(--muted);font-size:12px}.lesson{border:1px solid #e6eee8;border-radius:14px;padding:15px;margin:10px 0}.lesson h3{margin:0 0 8px;color:#176b43}.code{direction:ltr;text-align:left;background:#102b22;color:#e3f7e9;padding:12px;border-radius:11px;white-space:pre-wrap;overflow:auto;font:13px/1.8 Consolas,monospace}.action{background:var(--g);color:#fff;border:0;border-radius:10px;padding:10px 14px;font:inherit;cursor:pointer}.soft{background:#eaf6ee;color:#176b43;border:1px solid #d7ecde}.row{display:flex;gap:8px;flex-wrap:wrap}.row>*{flex:1}.method{border:1px solid #e6eee8;border-radius:12px;padding:12px;margin:8px 0}.method summary{cursor:pointer;font-weight:bold;color:#176b43}.method code{direction:ltr;display:inline-block;background:#eef7f0;padding:2px 6px;border-radius:6px}.quiz-option{display:block;width:100%;text-align:right;background:#fff;border:1px solid #e3ece5;border-radius:10px;padding:10px;margin:7px 0;cursor:pointer}.quiz-option.correct{border-color:#42a86b;background:#eaf8ef}.quiz-option.wrong{border-color:#d98a8a;background:#fff0f0}.editor{direction:ltr;text-align:left;min-height:180px;background:#102b22;color:#e4f8ea;font:13px/1.7 Consolas,monospace}.output{direction:ltr;text-align:left;white-space:pre-wrap;background:#f1f5f2;border:1px solid #e0e9e2;border-radius:10px;padding:12px;min-height:65px;overflow:auto}.project{background:#f8fcf9;border:1px solid #e5eee7;border-radius:12px;padding:13px;margin:8px 0}@media(max-width:760px){.layout{grid-template-columns:1fr}.side{position:static}.top h1{font-size:22px}.stats{grid-template-columns:repeat(3,1fr)}}
+</style></head>
+<body>
+<header class="top"><a href="/">← بازگشت به داشبورد رژیم‌یار</a><h1>آکادمی یادگیری</h1><p>آموزش، تمرین و ساخت پروژه با Python، Jupyter و Pandas</p></header>
+<div class="layout">
+<aside class="side"><h2>نقشه راه</h2><input id="lessonSearch" class="search" placeholder="جست‌وجوی درس..."><div id="lessonNav"></div><hr><p class="muted">پیشرفت این بخش روی همین دستگاه ذخیره می‌شود.</p></aside>
+<main>
+<section class="stats"><div class="stat"><b id="doneCount">۰</b><span class="muted">درس تکمیل‌شده</span></div><div class="stat"><b id="totalCount">۹</b><span class="muted">مسیر آموزشی</span></div><div class="stat"><b id="progress">۰٪</b><span class="muted">پیشرفت</span></div></section>
+<div class="tabs"><button class="active" data-tab="learn">آموزش</button><button data-tab="quiz">آزمون</button><button data-tab="library">Pandas Library Center</button><button data-tab="lab">Python & Pandas Lab</button><button data-tab="projects">پروژه‌های عملی</button></div>
+<section class="panel" id="learn"><h2 id="lessonTitle">شروع یادگیری</h2><div id="lessonBody"></div><div class="row"><button class="action" id="completeLesson">علامت‌گذاری به‌عنوان تکمیل‌شده</button><button class="action soft" id="nextLesson">درس بعدی ←</button></div></section>
+<section class="panel" id="quiz" hidden><h2>آزمون کوتاه</h2><p class="muted">برای هر سؤال یک پاسخ را انتخاب کن؛ نتیجه بلافاصله نمایش داده می‌شود.</p><div id="quizArea"></div><button class="action" id="resetQuiz">شروع دوباره آزمون</button></section>
+<section class="panel" id="library" hidden><h2>مرجع کاربردی Pandas</h2><p class="muted">متدها را جست‌وجو کن؛ توضیح فارسی، کاربرد و نمونه کد هرکدام را ببین.</p><input id="methodSearch" class="search" placeholder="مثلاً read_csv، groupby، merge..."><div id="methodList"></div></section>
+<section class="panel" id="lab" hidden><h2>آزمایشگاه اجرای کد</h2><p class="muted">محیط Python در مرورگر با Pyodide اجرا می‌شود. برای Pandas، بسته هنگام اولین اجرا بارگذاری می‌شود و اینترنت لازم است.</p><textarea id="codeEditor" class="editor">import pandas as pd
+data = {
+    "food": ["Apple", "Yogurt", "Egg"],
+    "calories": [52, 61, 155]
+}
+df = pd.DataFrame(data)
+print(df)
+print("Average:", df["calories"].mean())</textarea><div class="row" style="margin:10px 0"><button class="action" id="runCode">▶ اجرای کد</button><button class="action soft" id="sampleCode">بارگذاری نمونه Pandas</button></div><div id="labStatus" class="muted">موتور Python هنوز بارگذاری نشده است.</div><pre id="output" class="output">خروجی برنامه اینجا نمایش داده می‌شود.</pre></section>
+<section class="panel" id="projects" hidden><h2>پروژه‌های عملی</h2><div class="project"><b>۱. تحلیل داده‌های تغذیه</b><p>یک Dataset شامل نام خوراکی، کالری، پروتئین و چربی بساز؛ میانگین‌ها را محاسبه و خوراکی‌ها را بر اساس کالری مرتب کن.</p><button class="action soft" data-project="nutrition">بازکردن کد شروع</button></div><div class="project"><b>۲. پاک‌سازی داده‌های ناقص</b><p>مقادیر خالی را پیدا کن، ردیف‌های تکراری را بررسی و داده‌ها را پاک‌سازی کن.</p><button class="action soft" data-project="clean">بازکردن کد شروع</button></div><div class="project"><b>۳. گزارش هفتگی</b><p>داده‌های هفت روز را گروه‌بندی کن و یک گزارش خلاصه از میانگین کالری بساز.</p><button class="action soft" data-project="weekly">بازکردن کد شروع</button></div></section>
+</main></div>
+<script>
+const lessons=[
+{t:"۱. شروع Python",d:"مبانی برنامه‌نویسی و اجرای اولین دستور",body:"<p>Python یک زبان برنامه‌نویسی خوانا و پرکاربرد است. در این مسیر از متغیرها، انواع داده، شرط و حلقه شروع می‌کنیم.</p><div class='code'>name = 'Ashkan'\ncalories = 1800\nprint(name, calories)</div><p><b>نکته:</b> دستور print برای نمایش خروجی استفاده می‌شود.</p>"},
+{t:"۲. متغیرها و انواع داده",d:"Variables، عدد، متن و Boolean",body:"<p>متغیر نامی برای نگهداری داده است. انواع رایج: <code>int</code>، <code>float</code>، <code>str</code> و <code>bool</code>.</p><div class='code'>age = 25\nweight = 72.5\nname = 'Sara'\nis_active = True\nprint(type(weight))</div>"},
+{t:"۳. شرط و حلقه",d:"if، for و while",body:"<p>شرط‌ها مسیر اجرای برنامه را انتخاب می‌کنند و حلقه‌ها کار تکراری را انجام می‌دهند.</p><div class='code'>for calorie in [120, 250, 90]:\n    if calorie > 150:\n        print('High:', calorie)</div>"},
+{t:"۴. توابع و ساختار داده",d:"Functions، List، Dictionary",body:"<p>تابع قطعه‌کدی قابل استفاده مجدد است. List برای مجموعه مرتب و Dictionary برای داده کلید-مقدار کاربرد دارد.</p><div class='code'>def total(values):\n    return sum(values)\n\nmeals = {'breakfast': 350, 'lunch': 600}\nprint(total(meals.values()))</div>"},
+{t:"۵. Jupyter Notebook و Kernel",d:"سلول‌ها، اجرا و مدیریت Kernel",body:"<p>Notebook سند تعاملی شامل سلول‌های کد و متن است. Kernel پردازشگر اجرای کد است؛ اگر متغیرها رفتار غیرمنتظره داشتند، وضعیت Kernel را بررسی و در صورت نیاز Restart کن.</p><div class='code'># یک سلول کد\nmessage = 'Hello Jupyter'\nprint(message)</div>"},
+{t:"۶. Dataset و DataFrame",d:"ساختار داده و ورود فایل",body:"<p>Dataset مجموعه‌ای از داده‌هاست. در Pandas، DataFrame جدولی دوبعدی با سطر و ستون است.</p><div class='code'>import pandas as pd\ndf = pd.DataFrame({'food':['Apple','Egg'], 'kcal':[52,155]})\nprint(df.head())</div>"},
+{t:"۷. آشنایی با Pandas",d:"Series، DataFrame و انتخاب ستون",body:"<p>Pandas ابزار تحلیل داده جدولی است. Series یک بُعد و DataFrame دو بُعد دارد.</p><div class='code'>import pandas as pd\ns = pd.Series([10, 20, 30])\nprint(s.mean())</div>"},
+{t:"۸. پاک‌سازی و تحلیل",d:"Missing values، duplicates و groupby",body:"<p>قبل از تحلیل، داده‌های خالی و تکراری را بررسی کن. سپس با groupby داده‌ها را دسته‌بندی و خلاصه‌سازی کن.</p><div class='code'>df.isna().sum()\ndf.drop_duplicates()\ndf.groupby('category')['kcal'].mean()</div>"},
+{t:"۹. نمودار و گزارش",d:"خلاصه‌سازی و مصورسازی",body:"<p>خروجی تحلیل را به گزارش قابل فهم تبدیل کن؛ از جدول خلاصه، نمودار و توضیح نتیجه استفاده کن.</p><div class='code'>summary = df.groupby('category')['kcal'].mean()\nprint(summary.sort_values(ascending=False))</div>"}
+];
+const methods=[
+["read_csv","ورود فایل CSV","pd.read_csv('data.csv')","فایل CSV را به DataFrame تبدیل می‌کند."],
+["read_excel","ورود فایل Excel","pd.read_excel('data.xlsx')","داده‌های صفحه گسترده Excel را می‌خواند."],
+["DataFrame","ساخت جدول","pd.DataFrame({'a':[1,2]})","از دیکشنری، آرایه یا داده‌های جدولی DataFrame می‌سازد."],
+["head","نمایش ابتدای داده","df.head(5)","چند سطر اول را برای بررسی سریع نشان می‌دهد."],
+["tail","نمایش انتهای داده","df.tail(5)","چند سطر آخر را نمایش می‌دهد."],
+["info","اطلاعات ساختاری","df.info()","نوع ستون‌ها، تعداد مقادیر غیرخالی و حافظه را گزارش می‌کند."],
+["describe","آمار توصیفی","df.describe()","آمارهایی مانند میانگین، انحراف معیار و چارک‌ها را می‌دهد."],
+["shape","ابعاد جدول","df.shape","تعداد سطر و ستون را برمی‌گرداند."],
+["columns","نام ستون‌ها","df.columns","برچسب ستون‌ها را نمایش می‌دهد."],
+["loc","انتخاب بر اساس برچسب","df.loc[0, 'kcal']","سطر و ستون را با برچسب انتخاب می‌کند."],
+["iloc","انتخاب بر اساس موقعیت","df.iloc[0, 1]","انتخاب بر اساس شماره سطر و ستون."],
+["query","فیلتر شرطی","df.query('kcal > 100')","سطرهایی را بر اساس عبارت شرطی فیلتر می‌کند."],
+["sort_values","مرتب‌سازی","df.sort_values('kcal', ascending=False)","داده‌ها را بر اساس یک یا چند ستون مرتب می‌کند."],
+["value_counts","شمارش فراوانی","df['category'].value_counts()","تعداد تکرار هر مقدار را محاسبه می‌کند."],
+["groupby","گروه‌بندی","df.groupby('category')['kcal'].mean()","داده‌ها را گروه‌بندی و سپس خلاصه‌سازی می‌کند."],
+["agg","چند محاسبه تجمیعی","df.groupby('category').agg(['mean','max'])","چند تابع آماری را هم‌زمان اعمال می‌کند."],
+["merge","اتصال جدول‌ها","pd.merge(a, b, on='id', how='left')","دو DataFrame را بر اساس کلید مشترک متصل می‌کند."],
+["concat","چسباندن جدول‌ها","pd.concat([a, b], axis=0)","چند جدول را در راستای سطر یا ستون به هم می‌چسباند."],
+["isna","تشخیص مقدار خالی","df.isna().sum()","مقادیر گمشده را شناسایی می‌کند."],
+["fillna","جایگزینی مقدار خالی","df['kcal'].fillna(0)","مقادیر خالی را با مقدار مشخص جایگزین می‌کند."],
+["dropna","حذف مقادیر خالی","df.dropna()","سطرها یا ستون‌های دارای مقدار خالی را حذف می‌کند."],
+["drop_duplicates","حذف تکراری‌ها","df.drop_duplicates()","ردیف‌های تکراری را حذف می‌کند."],
+["rename","تغییر نام","df.rename(columns={'kcal':'calories'})","نام ستون یا برچسب‌ها را تغییر می‌دهد."],
+["astype","تغییر نوع داده","df['kcal'].astype(float)","نوع داده یک ستون را تبدیل می‌کند."],
+["apply","اعمال تابع","df['kcal'].apply(lambda x: x*1.1)","تابع را روی مقادیر یا محور جدول اعمال می‌کند."],
+["map","نگاشت مقادیر","df['meal'].map({'صبحانه':'breakfast'})","مقادیر را با دیکشنری یا تابع نگاشت می‌کند."],
+["pivot_table","جدول محوری","df.pivot_table(values='kcal', index='day', aggfunc='mean')","جدول خلاصه محوری می‌سازد."],
+["melt","تبدیل Wide به Long","pd.melt(df, id_vars=['day'])","ستون‌ها را به ردیف تبدیل می‌کند."],
+["to_csv","خروجی CSV","df.to_csv('result.csv', index=False)","DataFrame را در قالب CSV ذخیره می‌کند."],
+["to_excel","خروجی Excel","df.to_excel('result.xlsx', index=False)","DataFrame را در فایل Excel ذخیره می‌کند."]
+];
+const quiz=[["DataFrame در Pandas چیست؟",["ساختار جدولی دوبعدی","یک نوع حلقه","فقط یک عدد"],0],["برای دیدن پنج سطر اول از چه متدی استفاده می‌کنیم؟",["tail()","head()","shape"],1],["برای گروه‌بندی داده‌ها کدام گزینه مناسب است؟",["merge()","groupby()","dropna()"],1],["Kernel در Jupyter چه کاری انجام می‌دهد؟",["طراحی ظاهر صفحه","اجرای کد و نگهداری وضعیت متغیرها","فشرده‌سازی فایل"],1]];
+let current=0;const done=new Set(JSON.parse(localStorage.getItem('rj_academy_done')||'[]'));let pyodide=null;
+const $=id=>document.getElementById(id);const fa=n=>new Intl.NumberFormat('fa-IR').format(n);
+function progress(){ $('doneCount').textContent=fa(done.size);$('totalCount').textContent=fa(lessons.length);$('progress').textContent=fa(Math.round(done.size/lessons.length*100))+'٪';}
+function showLesson(i){current=(i+lessons.length)%lessons.length;const l=lessons[current];$('lessonTitle').textContent=l.t;$('lessonBody').innerHTML='<p class="muted">'+l.d+'</p>'+l.body;document.querySelectorAll('[data-lesson]').forEach(b=>b.classList.toggle('active',+b.dataset.lesson===current));}
+function nav(){const q=$('lessonSearch').value.toLowerCase();$('lessonNav').innerHTML=lessons.map((l,i)=>({l,i})).filter(x=>(x.l.t+' '+x.l.d).toLowerCase().includes(q)).map(x=>'<button data-lesson="'+x.i+'" class="'+(x.i===current?'active':'')+'">'+x.l.t+'</button>').join('');}
+function switchTab(tab){document.querySelectorAll('.panel').forEach(p=>p.hidden=p.id!==tab);document.querySelectorAll('[data-tab]').forEach(b=>b.classList.toggle('active',b.dataset.tab===tab));}
+function renderMethods(){const q=$('methodSearch').value.toLowerCase();$('methodList').innerHTML=methods.filter(m=>m.join(' ').toLowerCase().includes(q)).map(m=>'<details class="method"><summary>'+m[0]+' — '+m[1]+'</summary><p>'+m[3]+'</p><div class="code">'+m[2]+'</div><button class="action soft" data-copy="'+m[2].replace(/"/g,'&quot;')+'">کپی نمونه کد</button></details>').join('')||'<p>موردی پیدا نشد.</p>';}
+function renderQuiz(){ $('quizArea').innerHTML=quiz.map((q,i)=>'<div class="lesson"><b>'+fa(i+1)+'. '+q[0]+'</b>'+q[1].map((o,j)=>'<button class="quiz-option" data-q="'+i+'" data-a="'+j+'">'+o+'</button>').join('')+'<p class="muted" id="feedback'+i+'"></p></div>').join('');}
+$('lessonNav').addEventListener('click',e=>{const b=e.target.closest('[data-lesson]');if(b)showLesson(+b.dataset.lesson)});
+$('lessonSearch').addEventListener('input',nav);$('methodSearch').addEventListener('input',renderMethods);
+$('completeLesson').onclick=()=>{done.add(current);localStorage.setItem('rj_academy_done',JSON.stringify([...done]));progress();nav();};
+$('nextLesson').onclick=()=>showLesson(current+1);
+document.querySelectorAll('[data-tab]').forEach(b=>b.onclick=()=>switchTab(b.dataset.tab));
+$('quizArea').addEventListener('click',e=>{const b=e.target.closest('[data-q]');if(!b)return;const q=quiz[+b.dataset.q],ok=+b.dataset.a===q[2];b.classList.add(ok?'correct':'wrong');$('feedback'+b.dataset.q).textContent=ok?'آفرین! پاسخ درست است.':'این پاسخ درست نیست؛ دوباره مفهوم درس را مرور کن.';});
+$('resetQuiz').onclick=renderQuiz;
+$('methodList').addEventListener('click',e=>{const b=e.target.closest('[data-copy]');if(b)navigator.clipboard?.writeText(b.dataset.copy).then(()=>b.textContent='کپی شد');});
+$('sampleCode').onclick=()=>{$('codeEditor').value="import pandas as pd\ndf = pd.DataFrame({'meal':['breakfast','lunch','dinner'], 'kcal':[350,620,540]})\nprint(df.groupby('meal')['kcal'].mean())";};
+$('projects').addEventListener('click',e=>{const b=e.target.closest('[data-project]');if(!b)return;const samples={nutrition:"import pandas as pd\ndf = pd.DataFrame({'food':['Apple','Egg','Yogurt'], 'kcal':[52,155,61], 'protein':[0.3,13,3.5]})\nprint(df.sort_values('kcal', ascending=False))",clean:"import pandas as pd\ndf = pd.DataFrame({'food':['Apple','Egg','Egg'], 'kcal':[52,None,155]})\nprint(df.isna().sum())\ndf = df.drop_duplicates().fillna({'kcal':0})\nprint(df)",weekly:"import pandas as pd\ndf = pd.DataFrame({'day':['Sat','Sun','Mon','Tue'], 'kcal':[1800,1950,1720,2100]})\nprint(df['kcal'].mean())\nprint(df.sort_values('kcal'))"};$('codeEditor').value=samples[b.dataset.project];switchTab('lab');});
+$('runCode').onclick=async()=>{const out=$('output'),status=$('labStatus');out.textContent='در حال اجرا...';try{if(!pyodide){status.textContent='در حال بارگذاری موتور Python و Pandas...';if(!window.loadPyodide){await new Promise((resolve,reject)=>{const s=document.createElement('script');s.src='https://cdn.jsdelivr.net/pyodide/v0.27.7/full/pyodide.js';s.onload=resolve;s.onerror=()=>reject(new Error('بارگذاری Pyodide ناموفق بود؛ اتصال اینترنت را بررسی کن.'));document.head.appendChild(s);});}pyodide=await loadPyodide();status.textContent='موتور Python آماده است؛ بسته Pandas در حال بارگذاری...';await pyodide.loadPackage('pandas');}let output='';pyodide.setStdout({batched:s=>output+=s});pyodide.setStderr({batched:s=>output+=s});await pyodide.runPythonAsync($('codeEditor').value);out.textContent=output||'کد اجرا شد؛ خروجی متنی ندارد.';status.textContent='اجرا با موفقیت انجام شد.';}catch(err){out.textContent=String(err);status.textContent='اجرای کد با خطا روبه‌رو شد.';}};
+nav();showLesson(0);progress();renderMethods();renderQuiz();
+</script></body></html>
