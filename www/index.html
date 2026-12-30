@@ -132,6 +132,21 @@ label{font-size:12px}input,select{background:#fbfefc;border:1px solid #dfebe2;bo
 .dashboard-footnote{margin:12px 0 0;color:#7b897f;font-size:10px;line-height:1.8}
 @media(max-width:650px){.dashboard-overview{padding:16px;border-radius:20px}.dashboard-top h2{font-size:20px}.dashboard-kpis{grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}.dashboard-kpi{padding:11px}.dashboard-macros{gap:7px}.dashboard-macros>div{padding:9px 8px}}
 @media(max-width:360px){.dashboard-top{align-items:flex-start}.dashboard-add{min-height:36px;padding:0 10px;font-size:10px}.dashboard-macros span,.dashboard-macros b{font-size:9px}}
+
+/* Monthly nutrition calendar */
+.nutrition-calendar{margin:18px 0 22px;padding:20px;border:1px solid #dceee2;border-radius:23px;background:#fff;box-shadow:0 9px 26px #17472b0a}
+.nutrition-calendar-head{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-bottom:12px}
+.nutrition-calendar-head h3{margin:0}.nutrition-calendar-head h3:before{display:none}
+.calendar-nav{display:flex;gap:6px}.calendar-nav button{width:38px;min-height:36px;padding:4px;border:1px solid #deebe2;border-radius:10px;background:#f4faf6;color:#176b43;font-size:17px}
+.calendar-month-label{font-size:13px;font-weight:bold;color:#315b40;text-align:center;margin:8px 0 12px}
+.calendar-grid{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:5px;direction:rtl}
+.calendar-weekday{text-align:center;color:#839187;font-size:10px;padding:4px 0}
+.calendar-day{min-height:54px;padding:5px 2px;border:1px solid #edf2ee;border-radius:10px;background:#fbfdfb;text-align:center;display:flex;flex-direction:column;justify-content:center;gap:2px;min-width:0}
+.calendar-day b{font-size:11px;color:#40584a}.calendar-day small{font-size:9px;color:#718278;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.calendar-day.logged{background:#e8f7ed;border-color:#cfe9d7}.calendar-day.logged b{color:#087442}.calendar-day.today{outline:2px solid #16834d;outline-offset:-2px}
+.calendar-day.empty{visibility:hidden}.calendar-legend{display:flex;gap:14px;flex-wrap:wrap;margin-top:12px;color:#718278;font-size:10px}.calendar-dot{display:inline-block;width:9px;height:9px;border-radius:3px;background:#e8f7ed;border:1px solid #cfe9d7;margin-left:4px}
+.calendar-summary{margin:10px 0 0;padding:10px 12px;border-radius:12px;background:#f6faf7;color:#62776a;font-size:11px;line-height:1.8}
+@media(max-width:420px){.nutrition-calendar{padding:14px}.calendar-day{min-height:47px}.calendar-grid{gap:3px}.calendar-day small{font-size:8px}}
 </style>
 </head>
 <body>
@@ -209,7 +224,12 @@ label{font-size:12px}input,select{background:#fbfefc;border:1px solid #dfebe2;bo
 </div>
 <p class="note">محاسبات برآوردی‌اند و بر اساس فرمول Mifflin–St Jeor انجام می‌شوند. نیاز واقعی با ترکیب بدن، شرایط پزشکی و میزان فعالیت تفاوت دارد.</p>
 </section>
-<section class="card" id="weightTracker"><h3>۳) پیگیری وزن و هدف</h3><p class="note">وزن را ترجیحاً صبح و در شرایط مشابه ثبت کن تا روند واقعی بهتر دیده شود.</p><div class="row"><div><label for="weightNow">وزن امروز (کیلوگرم)</label><input id="weightNow" type="number" min="25" max="300" step=".1" placeholder="مثلاً ۷۲"></div><div><label for="weightGoal">وزن هدف (کیلوگرم)</label><input id="weightGoal" type="number" min="25" max="300" step=".1" placeholder="مثلاً ۶۸"></div></div><button class="btn" id="saveWeight" type="button">ثبت وزن امروز</button><p id="weightStatus" class="note" role="status">هنوز وزنی ثبت نشده است.</p><div class="results"><div class="metric"><b id="weightLatest">—</b><span>آخرین وزن ثبت‌شده</span></div><div class="metric"><b id="weightGap">—</b><span>فاصله تا وزن هدف</span></div></div><div class="progress-panel"><div class="progress-heading"><strong>زمان تخمینی رسیدن به هدف کاهش وزن</strong><span>برآورد تقریبی</span></div><div class="results"><div class="metric"><b id="estimateDays">—</b><span>روز تخمینی</span></div><div class="metric"><b id="estimateWeeks">—</b><span>هفته تخمینی</span></div></div><p id="estimateNote" class="note">وزن فعلی و هدف را وارد کن و برنامه کالری را محاسبه کن.</p></div></section><section class="card" id="charts"><h3>۴) نمودار پیشرفت</h3><strong class="chart-title">روند تغییر وزن</strong><div id="weightChart" class="chart-area"><p class="note">برای نمایش نمودار، حداقل دو بار وزن ثبت کن.</p></div><strong class="chart-title">کالری مصرفی روزهای اخیر</strong><div id="calorieChart" class="calorie-chart"><p class="note">با ثبت خوراکی‌ها، روند کالری روزانه اینجا نمایش داده می‌شود.</p></div><p class="note">اطلاعات نمودار روی همین مرورگر و دستگاه ذخیره می‌شود؛ با پاک‌کردن داده‌های مرورگر ممکن است از بین برود.</p></section><section class="card" id="history"><h3>۵) حافظه و مقایسه سوابق</h3><p class="note">گزارش وزن و کالری را برای امروز، این هفته یا این ماه ببین و با بازه قبلی مقایسه کن.</p><label for="historyPeriod">بازه گزارش</label><select id="historyPeriod"><option value="day">امروز با دیروز</option><option value="week" selected>این هفته با هفته قبل</option><option value="month">این ماه با ماه قبل</option></select><div id="historyReport" class="progress-panel"><p class="note">با ثبت وزن و خوراکی‌ها، گزارش اینجا ساخته می‌شود.</p></div><p class="note">سوابق روی همین مرورگر و دستگاه ذخیره می‌شوند. برای نگهداری بلندمدت، داده‌های مرورگر را پاک نکن.</p></section><section class="card" id="weightloss">
+<section class="card" id="weightTracker"><h3>۳) پیگیری وزن و هدف</h3><p class="note">وزن را ترجیحاً صبح و در شرایط مشابه ثبت کن تا روند واقعی بهتر دیده شود.</p><div class="row"><div><label for="weightNow">وزن امروز (کیلوگرم)</label><input id="weightNow" type="number" min="25" max="300" step=".1" placeholder="مثلاً ۷۲"></div><div><label for="weightGoal">وزن هدف (کیلوگرم)</label><input id="weightGoal" type="number" min="25" max="300" step=".1" placeholder="مثلاً ۶۸"></div></div><button class="btn" id="saveWeight" type="button">ثبت وزن امروز</button><p id="weightStatus" class="note" role="status">هنوز وزنی ثبت نشده است.</p><div class="results"><div class="metric"><b id="weightLatest">—</b><span>آخرین وزن ثبت‌شده</span></div><div class="metric"><b id="weightGap">—</b><span>فاصله تا وزن هدف</span></div></div><div class="progress-panel"><div class="progress-heading"><strong>زمان تخمینی رسیدن به هدف کاهش وزن</strong><span>برآورد تقریبی</span></div><div class="results"><div class="metric"><b id="estimateDays">—</b><span>روز تخمینی</span></div><div class="metric"><b id="estimateWeeks">—</b><span>هفته تخمینی</span></div></div><p id="estimateNote" class="note">وزن فعلی و هدف را وارد کن و برنامه کالری را محاسبه کن.</p></div></section><section class="nutrition-calendar" id="nutritionCalendar" aria-labelledby="nutritionCalendarTitle">
+<div class="nutrition-calendar-head"><h3 id="nutritionCalendarTitle">تقویم تغذیه</h3><div class="calendar-nav"><button type="button" id="calendarPrev" aria-label="ماه قبل">‹</button><button type="button" id="calendarNext" aria-label="ماه بعد">›</button></div></div>
+<div id="calendarMonthLabel" class="calendar-month-label">ماه جاری</div><div class="calendar-grid" id="calendarGrid" role="grid" aria-label="تقویم ثبت کالری"></div>
+<div class="calendar-legend"><span><i class="calendar-dot"></i>روز دارای ثبت کالری</span><span>روز بدون ثبت، خالی نمایش داده می‌شود.</span></div><p id="calendarSummary" class="calendar-summary">خلاصه ثبت‌های این ماه</p>
+</section>
+<section class="card" id="charts"><h3>۴) نمودار پیشرفت</h3><strong class="chart-title">روند تغییر وزن</strong><div id="weightChart" class="chart-area"><p class="note">برای نمایش نمودار، حداقل دو بار وزن ثبت کن.</p></div><strong class="chart-title">کالری مصرفی روزهای اخیر</strong><div id="calorieChart" class="calorie-chart"><p class="note">با ثبت خوراکی‌ها، روند کالری روزانه اینجا نمایش داده می‌شود.</p></div><p class="note">اطلاعات نمودار روی همین مرورگر و دستگاه ذخیره می‌شود؛ با پاک‌کردن داده‌های مرورگر ممکن است از بین برود.</p></section><section class="card" id="history"><h3>۵) حافظه و مقایسه سوابق</h3><p class="note">گزارش وزن و کالری را برای امروز، این هفته یا این ماه ببین و با بازه قبلی مقایسه کن.</p><label for="historyPeriod">بازه گزارش</label><select id="historyPeriod"><option value="day">امروز با دیروز</option><option value="week" selected>این هفته با هفته قبل</option><option value="month">این ماه با ماه قبل</option></select><div id="historyReport" class="progress-panel"><p class="note">با ثبت وزن و خوراکی‌ها، گزارش اینجا ساخته می‌شود.</p></div><p class="note">سوابق روی همین مرورگر و دستگاه ذخیره می‌شوند. برای نگهداری بلندمدت، داده‌های مرورگر را پاک نکن.</p></section><section class="card" id="weightloss">
 <h3>۶) برنامه کاهش وزن اصولی و مقایسه روزانه</h3>
 <p class="note">این برنامه با وزن، قد، سن، جنسیت و فعالیتی که در مشخصات وارد کرده‌ای تنظیم می‌شود. هدف، کسری انرژی ملایم و قابل‌تداوم است؛ نه گرسنگی یا کاهش وزن سریع.</p>
 <div class="results">
@@ -443,13 +463,39 @@ function saveCalorieDay(){
  const date=todayKey(),kcal=Math.round(meals.reduce((sum,m)=>sum+m.kcal,0)),i=calorieRecords.findIndex(x=>x.date===date);
  if(i>=0)calorieRecords[i].kcal=kcal;else calorieRecords.push({date,kcal});
  calorieRecords.sort((a,b)=>a.date.localeCompare(b.date));calorieRecords=calorieRecords.slice(-30);
- writeStore(STORE.calories,calorieRecords);drawProgress();renderHistory();wlRenderCompare();
+ writeStore(STORE.calories,calorieRecords);drawProgress();renderHistory();renderNutritionCalendar();wlRenderCompare();
 }
 function dateObj(s){const p=s.split("-").map(Number);return new Date(p[0],p[1]-1,p[2])}
 function dateKey(d){return d.getFullYear()+"-"+String(d.getMonth()+1).padStart(2,"0")+"-"+String(d.getDate()).padStart(2,"0")}
 function periodBounds(kind,offset){const now=dateObj(todayKey());let start,end;if(kind==="day"){start=new Date(now);start.setDate(start.getDate()+offset);end=new Date(start)}else if(kind==="week"){const dow=(now.getDay()+6)%7;start=new Date(now);start.setDate(now.getDate()-dow+offset*7);end=new Date(start);end.setDate(start.getDate()+6)}else{start=new Date(now.getFullYear(),now.getMonth()+offset,1);end=new Date(now.getFullYear(),now.getMonth()+offset+1,0)}return {start:dateKey(start),end:dateKey(end)}}
 function periodLabel(b){return b.start===b.end?b.start:b.start+" تا "+b.end}
 function summarizePeriod(b){const ws=weightRecords.filter(x=>x.date>=b.start&&x.date<=b.end).sort((a,z)=>a.date.localeCompare(z.date));const cs=calorieRecords.filter(x=>x.date>=b.start&&x.date<=b.end);const avgW=ws.length?ws.reduce((s,x)=>s+x.kg,0)/ws.length:null;const deltaW=ws.length>1?ws[ws.length-1].kg-ws[0].kg:null;const avgC=cs.length?cs.reduce((s,x)=>s+x.kcal,0)/cs.length:null;const totalC=cs.reduce((s,x)=>s+x.kcal,0);return {ws,cs,avgW,deltaW,avgC,totalC}}
+
+let nutritionCalendarOffset=0;
+function renderNutritionCalendar(){
+ const grid=$("calendarGrid");if(!grid)return;
+ const now=new Date(),month=new Date(now.getFullYear(),now.getMonth()+nutritionCalendarOffset,1);
+ const year=month.getFullYear(),monthIndex=month.getMonth(),days=new Date(year,monthIndex+1,0).getDate();
+ const firstDay=(month.getDay()+6)%7;
+ $("calendarMonthLabel").textContent=new Intl.DateTimeFormat("fa-IR",{year:"numeric",month:"long"}).format(month);
+ const labels=["دوشنبه","سه‌شنبه","چهارشنبه","پنجشنبه","جمعه","شنبه","یکشنبه"];
+ const byDate=new Map(calorieRecords.filter(x=>typeof x.date==="string"&&Number.isFinite(Number(x.kcal))).map(x=>[x.date,Number(x.kcal)]));
+ let html=labels.map(x=>'<div class="calendar-weekday" role="columnheader">'+x+'</div>').join("");
+ for(let i=0;i<firstDay;i++)html+='<div class="calendar-day empty" aria-hidden="true"></div>';
+ let logged=0,total=0;
+ for(let day=1;day<=days;day++){
+  const key=year+"-"+String(monthIndex+1).padStart(2,"0")+"-"+String(day).padStart(2,"0");
+  const has=byDate.has(key),kcal=has?byDate.get(key):null;
+  if(has){logged++;total+=kcal}
+  const isToday=key===todayKey();
+  html+='<div class="calendar-day'+(has?' logged':'')+(isToday?' today':'')+'" role="gridcell"'+(has?' aria-label="'+key+'، '+faNum(kcal,0)+' کیلوکالری"':' aria-label="'+key+'، بدون ثبت"')+'><b>'+faNum(day,0)+'</b><small>'+(has?faNum(kcal,0)+' kcal':'—')+'</small></div>';
+ }
+ grid.innerHTML=html;
+ $("calendarSummary").textContent="در این ماه "+faNum(logged,0)+" روز ثبت کالری داری؛ مجموع ثبت‌ها "+faNum(total,0)+" کیلوکالری است. روزهای خالی به معنی صفر خوردن نیستند، فقط داده‌ای ثبت نشده است.";
+ $("calendarPrev").disabled=nutritionCalendarOffset<=-12;
+ $("calendarNext").disabled=nutritionCalendarOffset>=0;
+}
+
 function renderHistory(){
  const el=$("historyReport");if(!el)return;
  const kind=$("historyPeriod").value;
@@ -588,6 +634,8 @@ $("askAI").addEventListener("click",helperReply);
 $("analyzeAI").addEventListener("click",()=>{$("aiQuestion").value="تحلیل وضعیت";helperReply()});
 $("weightGoal").value=localStorage.getItem(STORE.goal)||"";
 $("historyPeriod").addEventListener("change",renderHistory);
+$("calendarPrev").addEventListener("click",()=>{if(nutritionCalendarOffset>-12){nutritionCalendarOffset--;renderNutritionCalendar()}});
+$("calendarNext").addEventListener("click",()=>{if(nutritionCalendarOffset<0){nutritionCalendarOffset++;renderNutritionCalendar()}});
 function updateLiveDateTime(){
  const el=document.getElementById("liveDateTime");if(!el)return;
  const now=new Date();
@@ -598,7 +646,7 @@ function updateLiveDateTime(){
 updateLiveDateTime();
 setInterval(updateLiveDateTime,1000);
 wlRenderPlan();wlRenderExercise();wlRenderCompare();
-calc();renderFoods();updateWalk();drawProgress();updateTotals();updateEstimate();renderHistory();wlRenderPlan();wlRenderExercise();wlRenderCompare();
+calc();renderFoods();updateWalk();drawProgress();updateTotals();updateEstimate();renderHistory();renderNutritionCalendar();wlRenderPlan();wlRenderExercise();wlRenderCompare();
 </script>
 <nav class="bottom-nav" aria-label="ناوبری اصلی">
 <a href="#profile"><b>👤</b>مشخصات</a>
