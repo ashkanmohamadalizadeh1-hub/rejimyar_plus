@@ -147,6 +147,19 @@ label{font-size:12px}input,select{background:#fbfefc;border:1px solid #dfebe2;bo
 .calendar-day.empty{visibility:hidden}.calendar-legend{display:flex;gap:14px;flex-wrap:wrap;margin-top:12px;color:#718278;font-size:10px}.calendar-dot{display:inline-block;width:9px;height:9px;border-radius:3px;background:#e8f7ed;border:1px solid #cfe9d7;margin-left:4px}
 .calendar-summary{margin:10px 0 0;padding:10px 12px;border-radius:12px;background:#f6faf7;color:#62776a;font-size:11px;line-height:1.8}
 @media(max-width:420px){.nutrition-calendar{padding:14px}.calendar-day{min-height:47px}.calendar-grid{gap:3px}.calendar-day small{font-size:8px}}
+
+/* Weekly progress insights */
+.weekly-insights{margin:18px 0;padding:20px;border:1px solid #dceee2;border-radius:22px;background:linear-gradient(145deg,#fff,#f4faf5);box-shadow:0 9px 26px #17472b0a}
+.weekly-insights h3{margin:0 0 5px}.weekly-insights .weekly-subtitle{margin:0 0 14px;color:#718278;font-size:11px}
+.weekly-kpis{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px}
+.weekly-kpi{padding:11px;border:1px solid #e4eee6;border-radius:13px;background:#fff;min-width:0}
+.weekly-kpi b{display:block;color:#126c40;font-size:19px;overflow-wrap:anywhere}.weekly-kpi span{display:block;color:#718278;font-size:10px;margin-top:3px}
+.weekly-days{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:6px;margin-top:14px;direction:rtl}
+.weekly-day{padding:8px 3px;border:1px solid #e8efe9;border-radius:11px;background:#fff;text-align:center;min-width:0}
+.weekly-day.logged{background:#eaf7ee;border-color:#d3ead9}.weekly-day b{display:block;font-size:10px;color:#365b43}.weekly-day strong{display:block;font-size:10px;color:#147747;margin:5px 0 3px;overflow-wrap:anywhere}.weekly-day small{display:block;color:#7a8b80;font-size:8px;line-height:1.4}
+.weekly-day .weekly-bar{height:5px;background:#e4eee6;border-radius:8px;overflow:hidden;margin-top:6px}.weekly-day .weekly-bar i{display:block;height:100%;background:#27965a;border-radius:8px}
+.weekly-notes{margin:12px 0 0;padding:11px 13px;border-radius:12px;background:#fff;color:#5d7164;font-size:11px;line-height:1.9}
+@media(max-width:520px){.weekly-insights{padding:14px}.weekly-kpis{grid-template-columns:repeat(2,minmax(0,1fr))}.weekly-days{gap:3px}.weekly-day{padding:7px 1px}.weekly-day strong{font-size:9px}}
 </style>
 </head>
 <body>
@@ -228,6 +241,11 @@ label{font-size:12px}input,select{background:#fbfefc;border:1px solid #dfebe2;bo
 <div class="nutrition-calendar-head"><h3 id="nutritionCalendarTitle">تقویم تغذیه</h3><div class="calendar-nav"><button type="button" id="calendarPrev" aria-label="ماه قبل">‹</button><button type="button" id="calendarNext" aria-label="ماه بعد">›</button></div></div>
 <div id="calendarMonthLabel" class="calendar-month-label">ماه جاری</div><div class="calendar-grid" id="calendarGrid" role="grid" aria-label="تقویم ثبت کالری"></div>
 <div class="calendar-legend"><span><i class="calendar-dot"></i>روز دارای ثبت کالری</span><span>روز بدون ثبت، خالی نمایش داده می‌شود.</span></div><p id="calendarSummary" class="calendar-summary">خلاصه ثبت‌های این ماه</p>
+</section>
+<section class="weekly-insights" id="weeklyInsights" aria-labelledby="weeklyInsightsTitle">
+<h3 id="weeklyInsightsTitle">گزارش هوشمند هفتگی</h3><p class="weekly-subtitle">خلاصه ثبت‌های این هفته؛ داده ثبت‌نشده به‌عنوان صفر محاسبه نمی‌شود.</p>
+<div class="weekly-kpis" id="weeklyKpis"><div class="weekly-kpi"><b>—</b><span>در انتظار داده</span></div></div>
+<div class="weekly-days" id="weeklyDays"></div><p class="weekly-notes" id="weeklyNotes">با ثبت غذا و وزن، گزارش هفتگی اینجا به‌روز می‌شود.</p>
 </section>
 <section class="card" id="charts"><h3>۴) نمودار پیشرفت</h3><strong class="chart-title">روند تغییر وزن</strong><div id="weightChart" class="chart-area"><p class="note">برای نمایش نمودار، حداقل دو بار وزن ثبت کن.</p></div><strong class="chart-title">کالری مصرفی روزهای اخیر</strong><div id="calorieChart" class="calorie-chart"><p class="note">با ثبت خوراکی‌ها، روند کالری روزانه اینجا نمایش داده می‌شود.</p></div><p class="note">اطلاعات نمودار روی همین مرورگر و دستگاه ذخیره می‌شود؛ با پاک‌کردن داده‌های مرورگر ممکن است از بین برود.</p></section><section class="card" id="history"><h3>۵) حافظه و مقایسه سوابق</h3><p class="note">گزارش وزن و کالری را برای امروز، این هفته یا این ماه ببین و با بازه قبلی مقایسه کن.</p><label for="historyPeriod">بازه گزارش</label><select id="historyPeriod"><option value="day">امروز با دیروز</option><option value="week" selected>این هفته با هفته قبل</option><option value="month">این ماه با ماه قبل</option></select><div id="historyReport" class="progress-panel"><p class="note">با ثبت وزن و خوراکی‌ها، گزارش اینجا ساخته می‌شود.</p></div><p class="note">سوابق روی همین مرورگر و دستگاه ذخیره می‌شوند. برای نگهداری بلندمدت، داده‌های مرورگر را پاک نکن.</p></section><section class="card" id="weightloss">
 <h3>۶) برنامه کاهش وزن اصولی و مقایسه روزانه</h3>
@@ -457,13 +475,15 @@ function saveWeight(){
  if(!writeStore(STORE.weights,weightRecords)){$("weightStatus").textContent="ذخیره‌سازی در این مرورگر در دسترس نیست.";return}
  if(goal)localStorage.setItem(STORE.goal,String(goal));
  updateEstimate();
- $("w").value=kg;calc();drawProgress();$("weightStatus").textContent="وزن امروز با موفقیت ثبت شد.";renderHistory();
+ $("w").value=kg;calc();drawProgress();$("weightStatus").textContent="وزن امروز با موفقیت ثبت شد.";renderHistory();renderWeeklyInsights();
 }
 function saveCalorieDay(){
- const date=todayKey(),kcal=Math.round(meals.reduce((sum,m)=>sum+m.kcal,0)),i=calorieRecords.findIndex(x=>x.date===date);
- if(i>=0)calorieRecords[i].kcal=kcal;else calorieRecords.push({date,kcal});
+ const date=todayKey(),kcal=Math.round(meals.reduce((sum,m)=>sum+m.kcal,0));
+ const targetText=($("target").textContent||"").replace(/[۰-۹]/g,d=>"۰۱۲۳۴۵۶۷۸۹".indexOf(d)).replace(/[^0-9.]/g,"");
+ const target=Number(targetText)||0,i=calorieRecords.findIndex(x=>x.date===date);
+ if(i>=0){calorieRecords[i].kcal=kcal;if(target>0)calorieRecords[i].target=target;}else calorieRecords.push({date,kcal,...(target>0?{target}:{})});
  calorieRecords.sort((a,b)=>a.date.localeCompare(b.date));calorieRecords=calorieRecords.slice(-365);
- writeStore(STORE.calories,calorieRecords);drawProgress();renderHistory();renderNutritionCalendar();wlRenderCompare();
+ writeStore(STORE.calories,calorieRecords);drawProgress();renderHistory();renderNutritionCalendar();renderWeeklyInsights();wlRenderCompare();
 }
 function dateObj(s){const p=s.split("-").map(Number);return new Date(p[0],p[1]-1,p[2])}
 function dateKey(d){return d.getFullYear()+"-"+String(d.getMonth()+1).padStart(2,"0")+"-"+String(d.getDate()).padStart(2,"0")}
@@ -494,6 +514,33 @@ function renderNutritionCalendar(){
  $("calendarSummary").textContent="در این ماه "+faNum(logged,0)+" روز ثبت کالری داری؛ مجموع ثبت‌ها "+faNum(total,0)+" کیلوکالری است. روزهای خالی به معنی صفر خوردن نیستند، فقط داده‌ای ثبت نشده است.";
  $("calendarPrev").disabled=nutritionCalendarOffset<=-12;
  $("calendarNext").disabled=nutritionCalendarOffset>=0;
+}
+
+
+function renderWeeklyInsights(){
+ const host=$("weeklyKpis");if(!host)return;
+ const bounds=periodBounds("week",0),today=todayKey(),start=dateObj(bounds.start);
+ const elapsed=Math.max(1,Math.min(7,Math.floor((dateObj(today)-start)/86400000)+1));
+ const days=[];for(let i=0;i<elapsed;i++){const d=new Date(start);d.setDate(start.getDate()+i);days.push(dateKey(d))}
+ const byDate=new Map(calorieRecords.map(x=>[x.date,x]));
+ const rows=days.map(date=>({date,record:byDate.get(date)||null}));
+ const logged=rows.filter(x=>x.record&&Number.isFinite(Number(x.record.kcal)));
+ const avg=logged.length?logged.reduce((s,x)=>s+Number(x.record.kcal),0)/logged.length:null;
+ const targets=logged.filter(x=>Number(x.record.target)>0);
+ const avgTarget=targets.length?targets.reduce((s,x)=>s+Number(x.record.target),0)/targets.length:null;
+ const within=targets.filter(x=>Math.abs(Number(x.record.kcal)-Number(x.record.target))<=Number(x.record.target)*.1).length;
+ const ws=weightRecords.filter(x=>x.date>=bounds.start&&x.date<=today).sort((a,b)=>a.date.localeCompare(b.date));
+ const delta=ws.length>1?ws[ws.length-1].kg-ws[0].kg:null;
+ const metric=(v,l)=>'<div class="weekly-kpi"><b>'+v+'</b><span>'+l+'</span></div>';
+ host.innerHTML=metric(faNum(logged.length,0)+' / '+faNum(elapsed,0),'روز دارای ثبت غذا')+
+ metric(avg===null?'—':faNum(avg,0),'میانگین کالری روزهای ثبت‌شده')+
+ metric(avgTarget===null?'—':faNum(avgTarget,0),'میانگین هدف روزهای قابل‌مقایسه')+
+ metric(delta===null?'—':(delta>0?'+':'')+faNum(delta,1)+' kg','تغییر وزن بین ثبت‌های هفته');
+ const max=Math.max(1,...logged.map(x=>Number(x.record.kcal)));
+ $("weeklyDays").innerHTML=rows.map(x=>{const r=x.record,k=r?Number(r.kcal):null,t=r&&Number(r.target)>0?Number(r.target):null,p=k===null?0:Math.min(100,k/max*100);return '<div class="weekly-day'+(r?' logged':'')+'"><b>'+faNum(Number(x.date.slice(-2)),0)+'</b><strong>'+(k===null?'—':faNum(k,0))+'</strong><small>'+(t?'هدف '+faNum(t,0):r?'هدف قدیمی ثبت نشده':'بدون ثبت')+'</small><div class="weekly-bar"><i style="width:'+p+'%"></i></div></div>'}).join('');
+ const missing=elapsed-logged.length;
+ const comparison=avgTarget===null?'مقایسه با هدف هنوز ممکن نیست؛ از این پس هدف کالری روزانه هم ذخیره می‌شود.': 'میانگین ثبت‌شده '+faNum(avg,0)+' کیلوکالری در برابر هدف میانگین '+faNum(avgTarget,0)+' کیلوکالری است؛ '+faNum(within,0)+' روز از '+faNum(targets.length,0)+' روز در محدوده ±۱۰٪ هدف قرار داشته‌اند.';
+ $("weeklyNotes").textContent='روزهای بدون ثبت: '+faNum(missing,0)+' · '+comparison+' این گزارش برای پایش روند است، نه ارزیابی پزشکی یا قضاوت درباره عملکرد.';
 }
 
 function renderHistory(){
@@ -646,7 +693,7 @@ function updateLiveDateTime(){
 updateLiveDateTime();
 setInterval(updateLiveDateTime,1000);
 wlRenderPlan();wlRenderExercise();wlRenderCompare();
-calc();renderFoods();updateWalk();drawProgress();updateTotals();updateEstimate();renderHistory();renderNutritionCalendar();wlRenderPlan();wlRenderExercise();wlRenderCompare();
+calc();renderFoods();updateWalk();drawProgress();updateTotals();updateEstimate();renderHistory();renderNutritionCalendar();renderWeeklyInsights();wlRenderPlan();wlRenderExercise();wlRenderCompare();
 </script>
 <nav class="bottom-nav" aria-label="ناوبری اصلی">
 <a href="#profile"><b>👤</b>مشخصات</a>
